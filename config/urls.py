@@ -6,6 +6,7 @@ from games import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('temporary-admin-reset/', views.reset_admin_password, name='temporary_admin_reset'),
     path('', views.home, name='home'),
 ]
 

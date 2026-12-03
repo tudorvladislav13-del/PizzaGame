@@ -7,7 +7,6 @@ from games import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
-    path('temporary-create-admin/', views.create_admin, name='create_admin'),
 ]
 
 if settings.DEBUG:

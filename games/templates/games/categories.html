@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Категории — PizzaGame</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #0b0b10;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 6%;
+    background: #15151d;
+    border-bottom: 1px solid #292933;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ff7138;
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.logo span { color: white; }
+
+nav { display: flex; gap: 22px; }
+
+nav a {
+    color: #bbb;
+    text-decoration: none;
+}
+
+nav a:hover { color: #ff7138; }
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+h1 { font-size: 38px; }
+
+.subtitle { color: #999; }
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.category {
+    display: block;
+    padding: 30px;
+    background: #15151d;
+    border: 1px solid #292933;
+    border-radius: 13px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.category:hover {
+    transform: translateY(-6px);
+    border-color: #ff7138;
+    background: #ff713811;
+}
+
+.category h2 {
+    color: #ff7138;
+    font-size: 21px;
+}
+
+.category p {
+    color: #999;
+    font-size: 13px;
+}
+
+.empty {
+    color: #999;
+    margin-top: 35px;
+}
+
+@media(max-width: 600px) {
+    header { flex-direction: column; gap: 18px; }
+    nav { gap: 15px; }
+    h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/games/">Все игры</a>
+        <a href="/categories/">Категории</a>
+    </nav>
+</header>
+
+<main>
+    <h1>🧩 Категории игр</h1>
+    <p class="subtitle">Выбирай любимый жанр и открывай новые игры.</p>
+
+    <div class="category-list">
+        {% for genre in genres %}
+        <a class="category"
+           href="{% url 'category_games' genre=genre %}">
+            <h2>🎮 {{ genre }}</h2>
+            <p>Посмотреть игры этого жанра →</p>
+        </a>
+        {% empty %}
+        <p class="empty">Пока категорий нет. Добавь игры через админку.</p>
+        {% endfor %}
+    </div>
+</main>
+
+</body>
+</html>

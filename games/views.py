@@ -14,8 +14,22 @@ def all_games(request):
 
 
 def categories(request):
-    genres = Game.objects.values_list('genre', flat=True).distinct()
-    return render(request, 'games/categories.html', {'genres': genres})
+    genres = [
+        'Экшен',
+        'Приключения',
+        'RPG',
+        'Хоррор',
+        'Шутеры',
+        'Гонки',
+        'Стратегии',
+        'Симуляторы',
+        'Платформеры',
+        'Головоломки',
+    ]
+
+    return render(request, 'games/categories.html', {
+        'genres': genres
+    })
 
 
 def category_games(request, genre):

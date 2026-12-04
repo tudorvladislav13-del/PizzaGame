@@ -71,13 +71,15 @@ main {
 }
 
 .hero {
-    min-height: 270px;
+    min-height: 300px;
     padding: 55px 4%;
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
     background:
-        linear-gradient(90deg, #09090efc 5%, #09090eb8 45%, transparent 100%),
-        url("{% static 'games/ghost-tsushima.webp' %}") center 45% / cover;
+        radial-gradient(ellipse at 80% 50%, #ff713855, transparent 40%),
+        linear-gradient(115deg, #09090e, #211523 55%, #482317);
     border-bottom: 1px solid #33221e;
 }
 

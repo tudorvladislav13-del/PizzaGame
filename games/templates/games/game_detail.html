@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.title }} — PizzaGame</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #0b0b10;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 7%;
+            background: #15151d;
+            border-bottom: 1px solid #292933;
+        }
+
+        header a {
+            color: #ff7138;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .cover {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #202027;
+        }
+
+        .placeholder {
+            height: 300px;
+            display: grid;
+            place-items: center;
+            background: #202027;
+            border-radius: 18px;
+            font-size: 80px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .genre {
+            color: #ff956d;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #aaa;
+            font-size: 17px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .download {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 25px;
+            background: #ff7138;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .back:hover { color: #ff7138; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/">🍕 PizzaGame</a>
+</header>
+
+<main>
+    <a href="/" class="back">← Вернуться в каталог</a>
+
+    {% if game.image %}
+        <img src="{{ game.image }}" class="cover" alt="{{ game.title }}">
+    {% else %}
+        <div class="placeholder">🎮</div>
+    {% endif %}
+
+    <h1>{{ game.title }}</h1>
+
+    <p class="genre">🎯 Жанр: {{ game.genre }}</p>
+
+    <div class="description">
+        {{ game.description }}
+    </div>
+
+    {% if game.game_file %}
+        <a href="{{ game.game_file.url }}" class="download" download>
+            Скачать игру ↓
+        </a>
+    {% else %}
+        <p style="color:#999;margin-top:25px;">
+            Файл игры пока не добавлен.
+        </p>
+    {% endif %}
+</main>
+
+</body>
+</html>

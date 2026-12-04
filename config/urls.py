@@ -12,6 +12,7 @@ urlpatterns = [
     path('games/', views.all_games, name='all_games'),
     path('categories/', views.categories, name='categories'),
     path('category/<str:genre>/', views.category_games, name='category_games'),
+    path('about/', views.about, name='about'),
     path('game/<int:game_id>/', views.game_detail, name='game_detail'),
 ]
 

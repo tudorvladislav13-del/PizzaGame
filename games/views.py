@@ -26,6 +26,10 @@ def category_games(request, genre):
     })
 
 
+def about(request):
+    return render(request, 'games/about.html')
+
+
 def game_detail(request, game_id):
     game = get_object_or_404(Game, id=game_id)
     return render(request, 'games/game_detail.html', {'game': game})

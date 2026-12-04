@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О проекте — PizzaGame</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #0b0b10;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 6%;
+    background: #15151d;
+    border-bottom: 1px solid #292933;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ff7138;
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.logo span { color: white; }
+
+nav { display: flex; gap: 22px; }
+nav a { color: #bbb; text-decoration: none; }
+nav a:hover { color: #ff7138; }
+
+main {
+    max-width: 950px;
+    margin: 70px auto;
+    padding: 25px;
+}
+
+.hero {
+    padding: 55px;
+    border: 1px solid #493025;
+    border-radius: 20px;
+    background: linear-gradient(130deg, #30202b, #15151d);
+}
+
+h1 { font-size: 48px; }
+h1 span { color: #ff7138; }
+
+p {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.card {
+    margin-top: 25px;
+    padding: 25px;
+    background: #15151d;
+    border: 1px solid #292933;
+    border-radius: 13px;
+}
+
+.card h2 { color: #ff7138; }
+
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: #ff7138;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    header { flex-direction: column; gap: 18px; }
+    nav { gap: 13px; }
+    h1 { font-size: 35px; }
+    .hero { padding: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/games/">Все игры</a>
+        <a href="/categories/">Категории</a>
+        <a href="/about/">О проекте</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>О проекте <span>PizzaGame</span></h1>
+        <p>
+            PizzaGame — игровая платформа, созданная для любителей
+            независимых компьютерных игр.
+        </p>
+        <p>
+            Наша цель — собрать интересные инди-игры в одном месте,
+            чтобы игроки могли находить новые проекты и знакомиться
+            с необычными игровыми мирами.
+        </p>
+        <a href="/games/" class="button">Исследовать игры →</a>
+    </section>
+
+    <section class="card">
+        <h2>🎮 Наша идея</h2>
+        <p>
+            Мы хотим создать удобный каталог, в котором каждая игра
+            имеет собственную страницу с описанием и информацией
+            о скачивании.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>🍕 Наш девиз</h2>
+        <p>Играй. Исследуй. Открывай новое.</p>
+    </section>
+</main>
+
+</body>
+</html>

@@ -2,358 +2,632 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PizzaGame — Мир инди-игр</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PizzaGame — Мир инди-игр</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+:root {
+    --bg: #0b0b10;
+    --panel: #15151d;
+    --panel2: #1d1d27;
+    --orange: #ff7138;
+    --text: #fff;
+    --muted: #92929f;
+    --border: #292933;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            background: #101014;
-            color: white;
-            font-family: Arial, sans-serif;
-            overflow-x: hidden;
-        }
+html { scroll-behavior: smooth; }
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(25, 25, 31, 0.92);
-            backdrop-filter: blur(15px);
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #303039;
-        }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
 
-        .logo {
-            color: #ff7138;
-            font-size: 27px;
-            font-weight: bold;
-        }
+a { text-decoration: none; color: inherit; }
 
-        nav {
-            display: flex;
-            gap: 25px;
-        }
+button, input, select { font: inherit; }
 
-        nav a {
-            color: #ddd;
-            text-decoration: none;
-            transition: color 0.25s;
-        }
+header {
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,19,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
 
-        nav a:hover {
-            color: #ff7138;
-        }
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--orange);
+    letter-spacing: -.8px;
+}
 
-        .hero {
-            min-height: 390px;
-            padding: 100px 8%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background:
-                radial-gradient(ellipse at 80% 30%, #54271855, transparent 45%),
-                linear-gradient(120deg, #24202a, #101014);
-            animation: heroAppear 0.8s ease both;
-        }
+.logo span { color: white; }
 
-        .hero h1 {
-            font-size: clamp(34px, 5vw, 58px);
-            margin-bottom: 18px;
-        }
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
 
-        .hero p {
-            color: #aaa;
-            font-size: 18px;
-            line-height: 1.6;
-        }
+nav a {
+    color: #b5b5c0;
+    font-size: 14px;
+    transition: .25s;
+}
 
-        button {
-            width: fit-content;
-            margin-top: 25px;
-            background: #ff7138;
-            color: white;
-            border: none;
-            padding: 15px 27px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
+nav a:hover { color: var(--orange); }
 
-        button:hover {
-            background: #ff8758;
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px #ff713844;
-        }
+.header-button {
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+}
 
-        button:active {
-            transform: scale(0.96);
-        }
+.layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    max-width: 1700px;
+    margin: auto;
+}
 
-        .catalog {
-            padding: 55px 8%;
-            min-height: 400px;
-        }
+.sidebar {
+    padding: 32px 20px;
+    border-right: 1px solid var(--border);
+    min-height: 100vh;
+}
 
-        .catalog h2 {
-            font-size: 32px;
-            margin-bottom: 12px;
-        }
+.side-title {
+    color: #666675;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 22px 0 13px 10px;
+}
 
-        .subtitle {
-            color: #888;
-            margin-bottom: 25px;
-        }
+.side-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: #aaaab6;
+    font-size: 14px;
+    margin-bottom: 5px;
+    transition: .25s;
+}
 
-        .filters {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
+.side-link:hover,
+.side-link.active {
+    background: #ff713817;
+    color: var(--orange);
+}
 
-        .filters input,
-        .filters select {
-            background: #202027;
-            color: white;
-            border: 1px solid #383840;
-            padding: 14px;
-            border-radius: 9px;
-            font-size: 15px;
-            transition: 0.25s;
-        }
+.main { min-width: 0; }
 
-        .filters input {
-            flex: 1;
-            min-width: 200px;
-        }
+.hero {
+    min-height: 440px;
+    margin: 28px 30px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 80% 20%, #a43c1c66, transparent 45%),
+        linear-gradient(120deg, #30202b, #15151d 75%);
+    border: 1px solid #39303a;
+}
 
-        .filters select {
-            min-width: 170px;
-        }
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, #101016 5%, #101016dd 43%, transparent 100%);
+    z-index: 1;
+}
 
-        .filters input:focus,
-        .filters select:focus {
-            outline: none;
-            border-color: #ff7138;
-            box-shadow: 0 0 0 3px #ff713822;
-        }
+.hero-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 70%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .65;
+    mask-image: linear-gradient(90deg, transparent, black 45%);
+}
 
-        .game-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 24px;
-        }
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 55px;
+    max-width: 650px;
+    animation: appear .8s ease both;
+}
 
-        .game {
-            background: #202027;
-            border: 1px solid #303039;
-            border-radius: 15px;
-            overflow: hidden;
-            transition:
-                transform 0.35s ease,
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
-            animation: cardAppear 0.65s ease both;
-        }
+.tag {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #ff713824;
+    border: 1px solid #ff713855;
+    border-radius: 30px;
+    color: #ff956d;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
 
-        .game:hover {
-            transform: translateY(-9px);
-            border-color: #ff7138;
-            box-shadow: 0 15px 35px #ff713822;
-        }
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.06;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
 
-        .game-image {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            display: block;
-            background: #15151b;
-            transition: transform 0.5s ease;
-        }
+.hero h1 span { color: var(--orange); }
 
-        .game:hover .game-image {
-            transform: scale(1.07);
-        }
+.hero p {
+    color: #b4b4c0;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 450px;
+}
 
-        .image-wrapper {
-            overflow: hidden;
-            background: #15151b;
-        }
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 16px 23px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: .3s;
+    box-shadow: 0 8px 30px #ff713833;
+}
 
-        .no-image {
-            height: 180px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #888;
-            font-size: 40px;
-        }
+.primary-button:hover {
+    transform: translateY(-4px);
+    background: #ff8958;
+    box-shadow: 0 12px 35px #ff713855;
+}
 
-        .game-info {
-            padding: 19px;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 30px;
+}
 
-        .game h3 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 13px;
+    transition: .3s;
+}
 
-        .game p {
-            color: #aaa;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
+.stat:hover {
+    border-color: #ff713866;
+    transform: translateY(-3px);
+}
 
-        .genre {
-            color: #ff956d !important;
-            font-size: 14px;
-        }
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--orange);
+    margin-bottom: 7px;
+}
 
-        .download {
-            display: inline-block;
-            margin-top: 10px;
-            background: #ff7138;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.25s ease;
-        }
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        .download:hover {
-            background: #ff8758;
-            transform: translateY(-3px);
-            box-shadow: 0 7px 18px #ff713833;
-        }
+.section {
+    padding: 35px 30px 10px;
+    scroll-margin-top: 90px;
+}
 
-        .empty {
-            color: #999;
-            padding: 25px 0;
-        }
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
 
-        footer {
-            text-align: center;
-            padding: 35px 15px;
-            color: #777;
-            border-top: 1px solid #303039;
-            margin-top: 40px;
-        }
+.section-heading h2 {
+    font-size: 26px;
+    margin-bottom: 7px;
+}
 
-        @keyframes heroAppear {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(22px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.orange { color: var(--orange); }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 17px 5%;
-            }
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
 
-            .logo {
-                font-size: 21px;
-            }
+.category {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: #c3c3ce;
+    border-radius: 9px;
+    padding: 13px 17px;
+    cursor: pointer;
+    transition: .25s;
+}
 
-            nav {
-                gap: 12px;
-            }
+.category:hover,
+.category.active {
+    border-color: var(--orange);
+    background: #ff71381c;
+    color: var(--orange);
+}
 
-            nav a {
-                font-size: 13px;
-            }
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
 
-            .hero {
-                padding: 75px 6%;
-                min-height: 330px;
-            }
+.filters input,
+.filters select {
+    min-width: 0;
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    outline: none;
+}
 
-            .catalog {
-                padding: 35px 5%;
-            }
+.filters input { flex: 1; }
 
-            .catalog h2 {
-                font-size: 27px;
-            }
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff713822;
+}
 
-            .game-list {
-                grid-template-columns: 1fr;
-            }
-        }
+.filters select option {
+    background: var(--panel);
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-                scroll-behavior: auto !important;
-            }
-        }
-    </style>
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.game {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .35s;
+    animation: appear .6s ease both;
+}
+
+.game:hover {
+    transform: translateY(-7px);
+    border-color: #ff713899;
+    box-shadow: 0 15px 35px #0008;
+}
+
+.image-wrapper {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 50%, #58301e, #171720);
+}
+
+.game-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.game:hover .game-image { transform: scale(1.08); }
+
+.no-image {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    color: #ff7138;
+}
+
+.game-info { padding: 18px; }
+
+.game h3 {
+    font-size: 19px;
+    margin-bottom: 11px;
+}
+
+.game-description {
+    color: #9999a6;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+    margin-bottom: 13px;
+}
+
+.game-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.genre {
+    color: #ff956d;
+    background: #ff71381c;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.download {
+    display: inline-block;
+    background: var(--orange);
+    padding: 10px 13px;
+    border-radius: 7px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.download:hover {
+    background: #ff8958;
+    transform: translateY(-2px);
+}
+
+.empty {
+    color: var(--muted);
+    padding: 30px 0;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.community {
+    margin: 50px 30px;
+    padding: 35px;
+    border-radius: 16px;
+    border: 1px solid #583222;
+    background:
+        radial-gradient(ellipse at 90% 0%, #ff713826, transparent 50%),
+        var(--panel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.community h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 20px;
+    text-align: center;
+    color: #777783;
+    font-size: 13px;
+}
+
+footer strong { color: var(--orange); }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 1050px) {
+    .game-list { grid-template-columns: repeat(2, 1fr); }
+    .layout { grid-template-columns: 180px minmax(0,1fr); }
+    .sidebar { padding: 25px 12px; }
+}
+
+@media(max-width: 700px) {
+    header { height: 65px; padding: 0 5%; }
+    .logo { font-size: 21px; }
+    nav { gap: 13px; }
+    nav a { font-size: 12px; }
+    .header-button { display: none; }
+
+    .layout { display: block; }
+    .sidebar { display: none; }
+
+    .hero {
+        margin: 15px 12px 0;
+        min-height: 390px;
+    }
+
+    .hero-content { padding: 30px 23px; }
+    .hero-image { width: 100%; opacity: .35; }
+    .hero h1 { font-size: 42px; }
+
+    .stats {
+        margin: 15px 12px;
+        gap: 8px;
+    }
+
+    .stat { padding: 13px 9px; }
+    .stat strong { font-size: 20px; }
+    .stat span { font-size: 10px; }
+
+    .section { padding: 30px 15px 5px; }
+    .section-heading h2 { font-size: 22px; }
+
+    .game-list { grid-template-columns: 1fr; }
+    .image-wrapper { height: 210px; }
+
+    .filters { flex-direction: column; }
+    .filters input, .filters select { width: 100%; }
+
+    .community {
+        margin: 35px 15px;
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">🍕 PizzaGame</div>
+    <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
 
     <nav>
         <a href="/">Главная</a>
+        <a href="#categories">Категории</a>
         <a href="#games">Игры</a>
-        <a href="/admin/">Админка</a>
+        <a href="/admin/" class="header-button">Админка</a>
     </nav>
 </header>
 
-<section class="hero">
-    <h1>Твой мир инди-игр 🎮</h1>
-    <p>Открывай новые игры. Исследуй. Скачивай бесплатно.</p>
+<div class="layout">
 
-    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
-        Смотреть игры ↓
-    </button>
+<aside class="sidebar">
+    <div class="side-title">МЕНЮ</div>
+
+    <a href="/" class="side-link active">🏠 Главная</a>
+    <a href="#games" class="side-link">🎮 Все игры</a>
+    <a href="#categories" class="side-link">🧩 Категории</a>
+
+    <div class="side-title">ОТКРЫВАЙ</div>
+
+    <a href="#games" class="side-link">🔥 Игровой каталог</a>
+    <a href="#community" class="side-link">💬 О проекте</a>
+
+    <div class="side-title">ПРОЕКТ</div>
+
+    <a href="/admin/" class="side-link">⚙️ Управление</a>
+</aside>
+
+<main class="main">
+
+{% with featured_game=games|first %}
+
+<section class="hero">
+    {% if featured_game.image %}
+        <img src="{{ featured_game.image }}"
+             class="hero-image"
+             alt="">
+    {% endif %}
+
+    <div class="hero-content">
+        <span class="tag">🍕 ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</span>
+
+        <h1>Открой свой<br>следующий <span>мир.</span></h1>
+
+        <p>
+            Исследуй мир независимых игр.
+            Находи необычные приключения,
+            открывай новые истории и скачивай любимые игры.
+        </p>
+
+        <a href="#games" class="primary-button">
+            Исследовать игры <span>→</span>
+        </a>
+    </div>
 </section>
 
-<section class="catalog" id="games">
+{% endwith %}
 
-    <h2>🎮 Каталог игр</h2>
-    <p class="subtitle">Найди свою следующую любимую игру</p>
+<div class="stats">
+    <div class="stat">
+        <strong>{{ games|length }}</strong>
+        <span>Игр в каталоге</span>
+    </div>
+
+    <div class="stat">
+        <strong>PC</strong>
+        <span>Игровая платформа</span>
+    </div>
+
+    <div class="stat">
+        <strong>🍕</strong>
+        <span>Мир PizzaGame</span>
+    </div>
+</div>
+
+<section class="section" id="categories">
+    <div class="section-heading">
+        <div>
+            <h2>Исследуй <span class="orange">категории</span></h2>
+            <p>Выбирай жанр и находи интересные игры</p>
+        </div>
+    </div>
+
+    <div class="category-list" id="categoryList">
+        <button class="category active" data-genre="">🎮 Все игры</button>
+    </div>
+</section>
+
+<section class="section" id="games">
+
+    <div class="section-heading">
+        <div>
+            <h2>🎮 Игровой каталог</h2>
+            <p>Игры, которые ждут своего игрока</p>
+        </div>
+    </div>
 
     <div class="filters">
         <input
-            type="text"
+            type="search"
             id="search"
-            placeholder="🔎 Поиск игр..."
+            placeholder="🔎 Найти игру по названию..."
         >
 
         <select id="genre">
@@ -361,14 +635,14 @@
         </select>
     </div>
 
-    <p id="counter" class="subtitle"></p>
+    <p id="counter" style="color:#999;margin-bottom:18px;font-size:13px;"></p>
 
     <div class="game-list" id="gameList">
 
         {% for game in games %}
-        <div class="game"
-             data-title="{{ game.title|lower }}"
-             data-genre="{{ game.genre|lower }}">
+        <article class="game"
+                 data-title="{{ game.title|lower }}"
+                 data-genre="{{ game.genre|lower }}">
 
             <div class="image-wrapper">
                 {% if game.image %}
@@ -376,6 +650,7 @@
                         src="{{ game.image }}"
                         class="game-image"
                         alt="{{ game.title }}"
+                        loading="lazy"
                     >
                 {% else %}
                     <div class="no-image">🎮</div>
@@ -385,86 +660,156 @@
             <div class="game-info">
                 <h3>{{ game.title }}</h3>
 
-                <p>{{ game.description }}</p>
-
-                <p class="genre">
-                    Жанр: {{ game.genre }}
+                <p class="game-description">
+                    {{ game.description|truncatechars:110 }}
                 </p>
 
-                {% if game.game_file %}
-                    <a href="{{ game.game_file.url }}"
-                       class="download"
-                       download>
-                        Скачать игру ↓
-                    </a>
-                {% endif %}
-            </div>
+                <div class="game-bottom">
+                    <span class="genre">{{ game.genre }}</span>
 
-        </div>
+                    {% if game.game_file %}
+                        <a href="{{ game.game_file.url }}"
+                           class="download"
+                           download>
+                            Скачать ↓
+                        </a>
+                    {% else %}
+                        <span class="genre">Скоро</span>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+
         {% empty %}
-            <p class="empty">Пока игр нет. Скоро появятся!</p>
+            <p class="empty">
+                🎮 Пока игр нет. Скоро здесь появятся интересные проекты!
+            </p>
         {% endfor %}
 
     </div>
 
     <p id="notFound" class="empty" style="display:none;">
-        Игры не найдены.
+        😔 По твоему запросу ничего не найдено.
     </p>
 
 </section>
 
+<section class="community" id="community">
+    <div>
+        <h2>🍕 Добро пожаловать в PizzaGame!</h2>
+        <p>
+            Это место для тех, кто любит открывать новые игры.
+            Каталог будет постепенно пополняться новыми проектами.
+        </p>
+    </div>
+
+    <a href="#games" class="primary-button">
+        Смотреть каталог →
+    </a>
+</section>
+
+</main>
+</div>
+
 <footer>
-    © 2026 PizzaGame — Играй и открывай новое 🍕
+    <strong>🍕 PizzaGame</strong><br><br>
+    Играй. Исследуй. Открывай новое.<br><br>
+    © 2026 PizzaGame
 </footer>
 
 <script>
-    const search = document.getElementById("search");
-    const genre = document.getElementById("genre");
-    const games = [...document.querySelectorAll(".game")];
-    const counter = document.getElementById("counter");
-    const notFound = document.getElementById("notFound");
+const search = document.getElementById("search");
+const genre = document.getElementById("genre");
+const games = [...document.querySelectorAll(".game")];
+const counter = document.getElementById("counter");
+const notFound = document.getElementById("notFound");
+const categoryList = document.getElementById("categoryList");
 
-    const genres = [...new Set(
-        games.map(game => game.dataset.genre).filter(Boolean)
-    )];
+const genres = [...new Set(
+    games.map(game => game.dataset.genre.trim()).filter(Boolean)
+)];
 
-    genres.forEach(item => {
-        const option = document.createElement("option");
-        option.value = item;
-        option.textContent =
-            item.charAt(0).toUpperCase() + item.slice(1);
-        genre.appendChild(option);
+genres.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item.charAt(0).toUpperCase() + item.slice(1);
+    genre.appendChild(option);
+
+    const button = document.createElement("button");
+    button.className = "category";
+    button.dataset.genre = item;
+    button.textContent = "🎯 " + item.charAt(0).toUpperCase() + item.slice(1);
+
+    button.addEventListener("click", () => {
+        genre.value = item;
+        updateCategories(item);
+        filterGames();
+        document.getElementById("games").scrollIntoView({
+            behavior: "smooth"
+        });
     });
 
-    function filterGames() {
-        const query = search.value.toLowerCase().trim();
-        const selectedGenre = genre.value;
-        let visible = 0;
+    categoryList.appendChild(button);
+});
 
-        games.forEach(game => {
-            const matchesSearch =
-                game.dataset.title.includes(query);
+function updateCategories(selected) {
+    document.querySelectorAll(".category").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.genre === selected
+        );
+    });
+}
 
-            const matchesGenre =
-                !selectedGenre ||
-                game.dataset.genre === selectedGenre;
-
-            const show = matchesSearch && matchesGenre;
-
-            game.style.display = show ? "" : "none";
-
-            if (show) visible++;
-        });
-
-        counter.textContent = "Найдено игр: " + visible;
-        notFound.style.display =
-            visible === 0 && games.length > 0 ? "block" : "none";
-    }
-
-    search.addEventListener("input", filterGames);
-    genre.addEventListener("change", filterGames);
-
+categoryList.querySelector('[data-genre=""]').addEventListener("click", () => {
+    genre.value = "";
+    updateCategories("");
     filterGames();
+});
+
+genre.addEventListener("change", () => {
+    updateCategories(genre.value);
+    filterGames();
+});
+
+function filterGames() {
+    const query = search.value.toLowerCase().trim();
+    const selectedGenre = genre.value;
+    let visible = 0;
+
+    games.forEach(game => {
+        const matchesSearch =
+            game.dataset.title.includes(query);
+
+        const matchesGenre =
+            !selectedGenre ||
+            game.dataset.genre === selectedGenre;
+
+        const show = matchesSearch && matchesGenre;
+
+        game.style.display = show ? "" : "none";
+
+        if (show) visible++;
+    });
+
+    counter.textContent = "Найдено игр: " + visible;
+
+    notFound.style.display =
+        visible === 0 && games.length > 0 ? "block" : "none";
+}
+
+search.addEventListener("input", filterGames);
+
+document.querySelectorAll(".game-image").forEach(img => {
+    img.addEventListener("error", () => {
+        const fallback = document.createElement("div");
+        fallback.className = "no-image";
+        fallback.textContent = "🎮";
+        img.parentElement.replaceChild(fallback, img);
+    });
+});
+
+filterGames();
 </script>
 
 </body>

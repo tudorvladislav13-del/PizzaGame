@@ -116,12 +116,18 @@ nav a:hover, nav a.current { color: var(--orange); }
     border: 1px solid #39303a;
     box-shadow: 0 25px 70px #0005;
 }
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
 .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background-image: url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85");
+    z-index: 0;
+    background-image: url("https://images.unsplash.com/photo-1605899435973-ca2d1a8861cf?auto=format&fit=crop&w=1800&q=85");
     background-size: cover;
     background-position: center;
     transform: scale(1.04);

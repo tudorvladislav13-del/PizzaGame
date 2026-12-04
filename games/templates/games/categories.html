@@ -14,9 +14,9 @@
 }
 
 :root {
+    --orange: #ff7138;
     --bg: #0b0b10;
     --panel: #15151d;
-    --orange: #ff7138;
 }
 
 body {
@@ -61,7 +61,8 @@ nav a {
     transition: .3s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: var(--orange);
 }
 
@@ -69,7 +70,7 @@ main {
     max-width: 1200px;
     margin: auto;
     padding: 65px 25px;
-    animation: appear .7s ease both;
+    animation: appear .8s ease both;
 }
 
 @keyframes appear {
@@ -92,7 +93,7 @@ main {
 }
 
 h1 {
-    font-size: clamp(34px, 5vw, 52px);
+    font-size: clamp(34px, 5vw, 50px);
     margin-bottom: 15px;
 }
 
@@ -112,145 +113,120 @@ h1 span {
     background: var(--orange);
     border-radius: 10px;
     margin-top: 25px;
-    box-shadow: 0 0 18px #ff713899;
+    box-shadow: 0 0 15px #ff713855;
 }
 
-/* CATEGORY LIST */
+/* MAIN LAYOUT */
 
-.category-list {
+.categories-layout {
     display: grid;
-    gap: 23px;
+    grid-template-columns: 1fr 340px;
+    gap: 45px;
+    align-items: center;
     margin-top: 45px;
 }
 
-/* CATEGORY CARD */
+/* GENRES */
 
-.category {
-    min-height: 210px;
-    padding: 25px 30px;
+.genre-list {
+    display: grid;
+    gap: 13px;
+}
+
+.genre {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 19px;
-    background: linear-gradient(110deg, #191920, #111117);
-    border: 1px solid #34303a;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid #292933;
+    border-radius: 13px;
     text-decoration: none;
-    transition: .35s ease;
-    animation: cardAppear .7s ease both;
+    transition: .3s ease;
 }
 
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.genre:hover {
+    background: #ff713812;
+    border-color: var(--orange);
+    transform: translateX(6px);
+    box-shadow: 0 0 20px #ff713822;
 }
 
-.category:hover {
-    transform: translateY(-5px);
-    border-color: #ff7138;
-    box-shadow: 0 10px 35px #ff713825;
-    background: linear-gradient(110deg, #211a1a, #15151d);
-}
-
-/* LEFT SIDE */
-
-.category-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.category-icon {
-    font-size: 32px;
-    margin-bottom: 13px;
-}
-
-.category h2 {
+.genre-name {
     color: white;
-    font-size: 25px;
-    margin-bottom: 12px;
-}
-
-.category p {
-    color: #999;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.category-action {
-    display: inline-block;
-    color: var(--orange);
-    font-size: 13px;
-    margin-top: 19px;
+    font-size: 17px;
     font-weight: bold;
 }
 
-/* RIGHT IMAGE FRAME */
-
-.image-frame {
-    width: 245px;
-    height: 155px;
-    flex-shrink: 0;
-    padding: 7px;
-    border-radius: 15px;
-    border: 1px solid #ffffff35;
-    background: #ffffff0b;
-    backdrop-filter: blur(12px);
-    overflow: hidden;
-    transition: .4s ease;
-    box-shadow: 0 5px 20px #0005;
+.genre-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.image-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-    opacity: .78;
-    transition: .5s ease;
+.genre-icon {
+    font-size: 22px;
 }
 
-.category:hover .image-frame {
-    border-color: var(--orange);
-    box-shadow: 0 0 25px #ff713866;
-    transform: scale(1.04);
+.genre-arrow {
+    color: #777;
+    font-size: 21px;
+    transition: .3s;
 }
 
-.category:hover .image-frame img {
-    opacity: 1;
-    transform: scale(1.06);
+.genre:hover .genre-arrow {
+    color: var(--orange);
+    transform: translateX(5px);
 }
-
-/* CLICK EFFECT */
-
-.category.selected {
-    border-color: var(--orange);
-    box-shadow:
-        0 0 12px #ff713866,
-        0 0 35px #ff713844;
-    background: #ff71381c;
-}
-
-.category.selected .image-frame {
-    border-color: var(--orange);
-    box-shadow: 0 0 30px #ff713899;
-}
-
-/* EMPTY */
 
 .empty {
     color: #999;
-    padding: 30px;
     background: var(--panel);
     border: 1px solid #292933;
-    border-radius: 15px;
+    padding: 25px;
+    border-radius: 13px;
+}
+
+/* SINGLE IMAGE */
+
+.showcase {
+    width: 100%;
+    height: 205px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    background: #ffffff08;
+    transition: border-color .4s, box-shadow .4s, background .4s;
+    overflow: hidden;
+}
+
+.showcase:hover {
+    border-color: var(--orange);
+    background: #ff71380b;
+    box-shadow:
+        0 0 12px #ff713855,
+        0 0 30px #ff713833;
+}
+
+.showcase img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    transition: transform .5s;
+}
+
+.showcase:hover img {
+    transform: scale(1.04);
+}
+
+.image-caption {
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 13px;
 }
 
 /* FOOTER */
@@ -260,7 +236,7 @@ footer {
     padding: 35px 20px;
     color: #666;
     border-top: 1px solid #25252e;
-    margin-top: 60px;
+    margin-top: 65px;
     font-size: 13px;
 }
 
@@ -270,7 +246,20 @@ footer span {
 
 /* MOBILE */
 
-@media(max-width: 650px) {
+@media(max-width: 800px) {
+    .categories-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .showcase {
+        max-width: 450px;
+        height: 220px;
+        margin: auto;
+    }
+}
+
+@media(max-width: 600px) {
     header {
         flex-direction: column;
         gap: 18px;
@@ -284,27 +273,8 @@ footer span {
         padding: 45px 18px;
     }
 
-    .category {
-        padding: 20px;
-        min-height: 175px;
-        gap: 12px;
-    }
-
-    .image-frame {
-        width: 115px;
-        height: 110px;
-    }
-
-    .category h2 {
-        font-size: 19px;
-    }
-
-    .category p {
-        font-size: 12px;
-    }
-
-    .category-icon {
-        font-size: 25px;
+    .genre {
+        padding: 17px;
     }
 }
 
@@ -325,7 +295,7 @@ footer span {
     <nav>
         <a href="/">Главная</a>
         <a href="/games/">Все игры</a>
-        <a href="/categories/">Категории</a>
+        <a href="/categories/" class="active">Категории</a>
     </nav>
 </header>
 
@@ -333,51 +303,58 @@ footer span {
 
     <div class="top-label">PIZZAGAME COLLECTION</div>
 
-    <h1>Мир игровых <span>жанров</span></h1>
+    <h1>Категории <span>игр</span></h1>
 
     <p class="subtitle">
-        Выбирай любимую категорию, находи интересные проекты
-        и открывай для себя новые игровые миры.
+        Выбирай любимый жанр, исследуй новые игровые миры
+        и находи проекты, которые захочется пройти.
     </p>
 
     <div class="line"></div>
 
-    <div class="category-list">
+    <div class="categories-layout">
 
-        {% for genre in genres %}
+        <!-- СПИСОК ЖАНРОВ -->
 
-        <a class="category"
-           href="{% url 'category_games' genre=genre %}">
+        <div class="genre-list">
 
-            <div class="category-info">
+            {% for genre in genres %}
 
-                <div class="category-icon">🎮</div>
+            <a class="genre"
+               href="{% url 'category_games' genre=genre %}">
 
-                <h2>{{ genre }}</h2>
+                <div class="genre-left">
+                    <span class="genre-icon">🎮</span>
+                    <span class="genre-name">{{ genre }}</span>
+                </div>
 
-                <p>Открой игры этого жанра и найди свой следующий любимый проект.</p>
+                <span class="genre-arrow">→</span>
 
-                <span class="category-action">
-                    СМОТРЕТЬ ИГРЫ →
-                </span>
+            </a>
 
+            {% empty %}
+
+            <div class="empty">
+                Пока жанров нет. Добавь игры через админку.
             </div>
 
-            <div class="image-frame">
-                <img
-                    src="https://images.unsplash.com/photo-1605899435973-ca2d1a8861cf?auto=format&fit=crop&w=800&q=85"
-                    alt="Игровой мир">
-            </div>
+            {% endfor %}
 
-        </a>
-
-        {% empty %}
-
-        <div class="empty">
-            Пока категорий нет. Добавь игры через админку.
         </div>
 
-        {% endfor %}
+        <!-- ОДНА ОБЩАЯ КАРТИНКА -->
+
+        <div>
+            <div class="showcase">
+                <img
+                    src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85"
+                    alt="Игровой пейзаж">
+            </div>
+
+            <p class="image-caption">
+                Открой свой следующий игровой мир
+            </p>
+        </div>
 
     </div>
 
@@ -386,22 +363,6 @@ footer span {
 <footer>
     © 2026 <span>PizzaGame</span> — Мир инди-игр
 </footer>
-
-<script>
-document.querySelectorAll(".category").forEach(card => {
-    card.addEventListener("click", function(event) {
-        event.preventDefault();
-
-        const destination = this.href;
-
-        this.classList.add("selected");
-
-        setTimeout(() => {
-            window.location.href = destination;
-        }, 220);
-    });
-});
-</script>
 
 </body>
 </html>

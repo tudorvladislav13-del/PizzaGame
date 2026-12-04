@@ -17,7 +17,6 @@
     --bg: #0b0b10;
     --panel: #15151d;
     --orange: #ff7138;
-    --muted: #999;
 }
 
 body {
@@ -26,8 +25,6 @@ body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
 }
-
-/* HEADER */
 
 header {
     padding: 22px 6%;
@@ -61,7 +58,6 @@ nav {
 nav a {
     color: #aaa;
     text-decoration: none;
-    font-size: 14px;
     transition: .3s;
 }
 
@@ -69,19 +65,17 @@ nav a:hover {
     color: var(--orange);
 }
 
-/* MAIN */
-
 main {
-    max-width: 1250px;
+    max-width: 1200px;
     margin: auto;
     padding: 65px 25px;
-    animation: pageIn .8s ease both;
+    animation: appear .7s ease both;
 }
 
-@keyframes pageIn {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -91,9 +85,8 @@ main {
 
 .top-label {
     color: var(--orange);
-    text-transform: uppercase;
-    letter-spacing: 3px;
     font-size: 12px;
+    letter-spacing: 3px;
     font-weight: bold;
     margin-bottom: 17px;
 }
@@ -101,7 +94,6 @@ main {
 h1 {
     font-size: clamp(34px, 5vw, 52px);
     margin-bottom: 15px;
-    letter-spacing: -1.5px;
 }
 
 h1 span {
@@ -109,13 +101,12 @@ h1 span {
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 16px;
+    color: #999;
     line-height: 1.7;
     max-width: 550px;
 }
 
-.section-line {
+.line {
     width: 65px;
     height: 4px;
     background: var(--orange);
@@ -124,42 +115,37 @@ h1 span {
     box-shadow: 0 0 18px #ff713899;
 }
 
-/* CATEGORY CARDS */
+/* CATEGORY LIST */
 
 .category-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 22px;
+    gap: 23px;
     margin-top: 45px;
 }
 
+/* CATEGORY CARD */
+
 .category {
-    min-height: 230px;
-    position: relative;
+    min-height: 210px;
+    padding: 25px 30px;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: relative;
     overflow: hidden;
-    border-radius: 17px;
-    padding: 27px;
-    text-decoration: none;
-    background: linear-gradient(145deg, #24202a, #15151d);
+    border-radius: 19px;
+    background: linear-gradient(110deg, #191920, #111117);
     border: 1px solid #34303a;
-    transition: transform .4s, border-color .4s, box-shadow .4s;
-    isolation: isolate;
-    animation: cardIn .7s ease both;
+    text-decoration: none;
+    transition: .35s ease;
+    animation: cardAppear .7s ease both;
 }
 
-.category:nth-child(2) { animation-delay: .08s; }
-.category:nth-child(3) { animation-delay: .16s; }
-.category:nth-child(4) { animation-delay: .24s; }
-.category:nth-child(5) { animation-delay: .32s; }
-.category:nth-child(6) { animation-delay: .4s; }
-
-@keyframes cardIn {
+@keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -167,78 +153,101 @@ h1 span {
     }
 }
 
-.category::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background: var(--card-image);
-    background-size: cover;
-    background-position: center;
-    opacity: .48;
-    transition: transform .6s, opacity .4s;
-}
-
-.category::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        0deg,
-        #0b0b10 0%,
-        #0b0b10d9 35%,
-        #0b0b1040 100%
-    );
-}
-
 .category:hover {
-    transform: translateY(-9px);
-    border-color: var(--orange);
-    box-shadow: 0 15px 40px #ff713825;
+    transform: translateY(-5px);
+    border-color: #ff7138;
+    box-shadow: 0 10px 35px #ff713825;
+    background: linear-gradient(110deg, #211a1a, #15151d);
 }
 
-.category:hover::before {
-    transform: scale(1.1);
-    opacity: .7;
+/* LEFT SIDE */
+
+.category-info {
+    flex: 1;
+    min-width: 0;
 }
 
 .category-icon {
-    font-size: 35px;
+    font-size: 32px;
     margin-bottom: 13px;
-    filter: drop-shadow(0 3px 10px #000);
 }
 
 .category h2 {
     color: white;
-    font-size: 23px;
-    margin-bottom: 10px;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
 .category p {
-    color: #c0bac2;
-    font-size: 13px;
+    color: #999;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-.arrow {
-    position: absolute;
-    right: 25px;
-    bottom: 27px;
+.category-action {
+    display: inline-block;
     color: var(--orange);
-    font-size: 23px;
-    transition: transform .3s;
+    font-size: 13px;
+    margin-top: 19px;
+    font-weight: bold;
 }
 
-.category:hover .arrow {
-    transform: translateX(7px);
+/* RIGHT IMAGE FRAME */
+
+.image-frame {
+    width: 245px;
+    height: 155px;
+    flex-shrink: 0;
+    padding: 7px;
+    border-radius: 15px;
+    border: 1px solid #ffffff35;
+    background: #ffffff0b;
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    transition: .4s ease;
+    box-shadow: 0 5px 20px #0005;
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    opacity: .78;
+    transition: .5s ease;
+}
+
+.category:hover .image-frame {
+    border-color: var(--orange);
+    box-shadow: 0 0 25px #ff713866;
+    transform: scale(1.04);
+}
+
+.category:hover .image-frame img {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+/* CLICK EFFECT */
+
+.category.selected {
+    border-color: var(--orange);
+    box-shadow:
+        0 0 12px #ff713866,
+        0 0 35px #ff713844;
+    background: #ff71381c;
+}
+
+.category.selected .image-frame {
+    border-color: var(--orange);
+    box-shadow: 0 0 30px #ff713899;
 }
 
 /* EMPTY */
 
 .empty {
-    color: var(--muted);
-    margin-top: 35px;
-    padding: 35px;
+    color: #999;
+    padding: 30px;
     background: var(--panel);
     border: 1px solid #292933;
     border-radius: 15px;
@@ -261,35 +270,48 @@ footer span {
 
 /* MOBILE */
 
-@media(max-width: 600px) {
+@media(max-width: 650px) {
     header {
         flex-direction: column;
-        gap: 20px;
+        gap: 18px;
     }
 
     nav {
         gap: 17px;
-        flex-wrap: wrap;
-        justify-content: center;
     }
 
     main {
         padding: 45px 18px;
     }
 
-    .category-list {
-        grid-template-columns: 1fr;
+    .category {
+        padding: 20px;
+        min-height: 175px;
+        gap: 12px;
     }
 
-    .category {
-        min-height: 210px;
+    .image-frame {
+        width: 115px;
+        height: 110px;
+    }
+
+    .category h2 {
+        font-size: 19px;
+    }
+
+    .category p {
+        font-size: 12px;
+    }
+
+    .category-icon {
+        font-size: 25px;
     }
 }
 
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
 </style>
@@ -318,23 +340,34 @@ footer span {
         и открывай для себя новые игровые миры.
     </p>
 
-    <div class="section-line"></div>
+    <div class="line"></div>
 
     <div class="category-list">
 
         {% for genre in genres %}
 
         <a class="category"
-           href="{% url 'category_games' genre=genre %}"
-           style="--card-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80');">
+           href="{% url 'category_games' genre=genre %}">
 
-            <div class="category-icon">🎮</div>
+            <div class="category-info">
 
-            <h2>{{ genre }}</h2>
+                <div class="category-icon">🎮</div>
 
-            <p>Открыть игры этого жанра</p>
+                <h2>{{ genre }}</h2>
 
-            <div class="arrow">→</div>
+                <p>Открой игры этого жанра и найди свой следующий любимый проект.</p>
+
+                <span class="category-action">
+                    СМОТРЕТЬ ИГРЫ →
+                </span>
+
+            </div>
+
+            <div class="image-frame">
+                <img
+                    src="https://images.unsplash.com/photo-1605899435973-ca2d1a8861cf?auto=format&fit=crop&w=800&q=85"
+                    alt="Игровой мир">
+            </div>
 
         </a>
 
@@ -353,6 +386,22 @@ footer span {
 <footer>
     © 2026 <span>PizzaGame</span> — Мир инди-игр
 </footer>
+
+<script>
+document.querySelectorAll(".category").forEach(card => {
+    card.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const destination = this.href;
+
+        this.classList.add("selected");
+
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 220);
+    });
+});
+</script>
 
 </body>
 </html>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PizzaGame — Игровая платформа</title>
+    <title>PizzaGame — Инди-игры</title>
 
     <style>
         * {
@@ -20,30 +20,37 @@
 
         header {
             background: #19191f;
-            padding: 22px 8%;
+            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #303039;
         }
 
         .logo {
             color: #ff7138;
-            font-size: 28px;
+            font-size: 27px;
             font-weight: bold;
         }
 
         nav a {
-            color: white;
+            color: #ddd;
             text-decoration: none;
             margin-left: 25px;
         }
 
+        nav a:hover {
+            color: #ff7138;
+        }
+
         .hero {
-            padding: 80px 8%;
+            padding: 75px 8%;
+            background: linear-gradient(120deg, #24202a, #101014);
         }
 
         .hero h1 {
             font-size: 48px;
+            margin-bottom: 15px;
         }
 
         .hero p {
@@ -51,119 +58,287 @@
             font-size: 18px;
         }
 
-        button {
+        .hero button {
+            margin-top: 15px;
             background: #ff7138;
             color: white;
             border: none;
             padding: 14px 25px;
             border-radius: 8px;
             cursor: pointer;
+            font-size: 15px;
         }
 
-        .games {
-            padding: 30px 8%;
+        .catalog {
+            padding: 40px 8%;
+        }
+
+        .catalog h2 {
+            font-size: 30px;
+        }
+
+        .filters {
             display: flex;
+            gap: 12px;
+            margin: 25px 0;
             flex-wrap: wrap;
-            gap: 25px;
         }
 
-        .games h2 {
-            width: 100%;
+        .filters input,
+        .filters select {
+            background: #202027;
+            color: white;
+            border: 1px solid #383840;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filters select {
+            min-width: 160px;
+        }
+
+        .game-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
         }
 
         .game {
             background: #202027;
-            padding: 20px;
-            border-radius: 15px;
-            width: 300px;
             border: 1px solid #303039;
-            transition: 0.3s;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.25s;
         }
 
         .game:hover {
-            transform: translateY(-7px);
+            transform: translateY(-6px);
             border-color: #ff7138;
         }
 
         .game-image {
-    width: 100%;
-    height: 170px;
-    object-fit: contain;
-    background: #15151b;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            background: #15151b;
+            display: block;
+        }
+
+        .no-image {
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            background: #15151b;
+        }
+
+        .game-info {
+            padding: 18px;
+        }
 
         .game h3 {
-            font-size: 22px;
-            margin-top: 0;
+            font-size: 21px;
+            margin: 0 0 12px;
         }
 
         .game p {
             color: #aaa;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
-        .game a {
+        .genre {
+            color: #ff956d !important;
+            font-size: 14px;
+        }
+
+        .download {
             display: inline-block;
-            margin-top: 12px;
+            margin-top: 10px;
             background: #ff7138;
             color: white;
             text-decoration: none;
-            padding: 10px 18px;
+            padding: 11px 17px;
             border-radius: 8px;
+        }
+
+        .download:hover {
+            background: #e95c27;
+        }
+
+        .empty {
+            color: #aaa;
+            padding: 25px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #303039;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            .catalog {
+                padding: 30px 5%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">🍕 PizzaGame</div>
-        <nav>
-            <a href="/">Главная</a>
-            <a href="#games">Игры</a>
-        </nav>
-    </header>
+<header>
+    <div class="logo">🍕 PizzaGame</div>
 
-    <section class="hero">
-        <h1>Твой мир инди-игр</h1>
-        <p>Открывай новые игры. Играй. Скачивай бесплатно.</p>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="#games">Игры</a>
+        <a href="/admin/">Админка</a>
+    </nav>
+</header>
 
-        <button onclick="document.getElementById('games').scrollIntoView()">
-            Смотреть игры
-        </button>
-    </section>
+<section class="hero">
+    <h1>Твой мир инди-игр 🎮</h1>
+    <p>Открывай новые игры. Исследуй. Скачивай бесплатно.</p>
 
-    <h2 style="padding: 0 8%;">Популярные игры</h2>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        Смотреть игры
+    </button>
+</section>
 
-    <section class="games" id="games">
+<section class="catalog" id="games">
+
+    <h2>🎮 Каталог игр</h2>
+    <p style="color:#999;">Найди свою следующую любимую игру</p>
+
+    <div class="filters">
+        <input
+            type="text"
+            id="search"
+            placeholder="🔎 Поиск игр..."
+        >
+
+        <select id="genre">
+            <option value="">Все жанры</option>
+        </select>
+    </div>
+
+    <p id="counter" style="color:#aaa;"></p>
+
+    <div class="game-list" id="gameList">
 
         {% for game in games %}
-            <div class="game">
+        <div class="game"
+             data-title="{{ game.title|lower }}"
+             data-genre="{{ game.genre|lower }}">
 
-                {% if game.image %}
-                    <img src="{{ game.image }}" class="game-image" alt="{{ game.title }}">
-                {% else %}
-                    <p>Обложка отсутствует</p>
-                {% endif %}
+            {% if game.image %}
+                <img src="{{ game.image }}"
+                     class="game-image"
+                     alt="{{ game.title }}">
+            {% else %}
+                <div class="no-image">🎮 Нет обложки</div>
+            {% endif %}
 
-                <h3>🎮 {{ game.title }}</h3>
+            <div class="game-info">
+                <h3>{{ game.title }}</h3>
+
                 <p>{{ game.description }}</p>
-                <p>Жанр: {{ game.genre }}</p>
+
+                <p class="genre">Жанр: {{ game.genre }}</p>
 
                 {% if game.game_file %}
-    <a href="{{ game.game_file.url }}" download>
-        Скачать игру
-    </a>
-{% endif %}
-
+                    <a href="{{ game.game_file.url }}"
+                       class="download"
+                       download>
+                        Скачать игру ↓
+                    </a>
+                {% endif %}
             </div>
+        </div>
         {% empty %}
-            <p>Пока игр нет.</p>
+            <p class="empty">Пока игр нет. Скоро появятся!</p>
         {% endfor %}
 
-    </section>
+    </div>
+
+    <p id="notFound" class="empty" style="display:none;">
+        Игры не найдены.
+    </p>
+
+</section>
+
+<footer>
+    © 2026 PizzaGame — Играй и открывай новое 🍕
+</footer>
+
+<script>
+    const search = document.getElementById("search");
+    const genre = document.getElementById("genre");
+    const games = [...document.querySelectorAll(".game")];
+    const counter = document.getElementById("counter");
+    const notFound = document.getElementById("notFound");
+
+    const genres = [...new Set(
+        games.map(game => game.dataset.genre).filter(Boolean)
+    )];
+
+    genres.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item.charAt(0).toUpperCase() + item.slice(1);
+        genre.appendChild(option);
+    });
+
+    function filterGames() {
+        const query = search.value.toLowerCase().trim();
+        const selectedGenre = genre.value;
+        let visible = 0;
+
+        games.forEach(game => {
+            const matchesSearch =
+                game.dataset.title.includes(query);
+
+            const matchesGenre =
+                !selectedGenre || game.dataset.genre === selectedGenre;
+
+            const show = matchesSearch && matchesGenre;
+
+            game.style.display = show ? "" : "none";
+
+            if (show) visible++;
+        });
+
+        counter.textContent = "Найдено игр: " + visible;
+        notFound.style.display = visible === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", filterGames);
+    genre.addEventListener("change", filterGames);
+
+    filterGames();
+</script>
 
 </body>
 </html>

@@ -127,7 +127,7 @@ h1 span {
     margin-top: 28px;
 }
 
-/* ЖАНРЫ */
+/* СПИСОК ЖАНРОВ */
 
 .genre-list {
     display: grid;
@@ -188,7 +188,11 @@ h1 span {
     border-radius: 13px;
 }
 
-/* КАРТИНКА */
+/* КАРТИНКА СПРАВА ПОСЕРЕДИНЕ */
+
+.image-side {
+    transform: translateY(-75px);
+}
 
 .showcase {
     width: 100%;
@@ -251,6 +255,10 @@ footer span {
     .categories-layout {
         grid-template-columns: 1fr;
         gap: 30px;
+    }
+
+    .image-side {
+        transform: translateY(0);
     }
 
     .showcase {
@@ -318,6 +326,8 @@ footer span {
 
     <div class="categories-layout">
 
+        <!-- ЖАНРЫ -->
+
         <div class="genre-list">
 
             {% for genre in genres %}
@@ -344,7 +354,10 @@ footer span {
 
         </div>
 
-        <div>
+        <!-- КАРТИНКА GHOST OF TSUSHIMA -->
+
+        <div class="image-side">
+
             <div class="showcase">
                 <img
                     src="{% static 'games/ghost-tsushima.webp' %}"
@@ -354,6 +367,7 @@ footer span {
             <p class="image-caption">
                 Открой свой следующий игровой мир
             </p>
+
         </div>
 
     </div>

@@ -8,7 +8,11 @@
 <title>Категории — PizzaGame</title>
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 :root {
     --orange: #ff7138;
@@ -43,9 +47,14 @@ header {
     text-decoration: none;
 }
 
-.logo span { color: white; }
+.logo span {
+    color: white;
+}
 
-nav { display: flex; gap: 25px; }
+nav {
+    display: flex;
+    gap: 25px;
+}
 
 nav a {
     color: #aaa;
@@ -53,7 +62,10 @@ nav a {
     transition: .3s;
 }
 
-nav a:hover, nav a.active { color: var(--orange); }
+nav a:hover,
+nav a.active {
+    color: var(--orange);
+}
 
 main {
     max-width: 1250px;
@@ -63,8 +75,14 @@ main {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .top-label {
@@ -80,7 +98,9 @@ h1 {
     margin-bottom: 13px;
 }
 
-h1 span { color: var(--orange); }
+h1 span {
+    color: var(--orange);
+}
 
 .subtitle {
     color: #999;
@@ -99,7 +119,7 @@ h1 span { color: var(--orange); }
 
 .categories-layout {
     display: grid;
-    grid-template-columns: 1fr 390px;
+    grid-template-columns: minmax(0, 1fr) 390px;
     gap: 35px;
     align-items: start;
     margin-top: 20px;
@@ -174,6 +194,7 @@ h1 span { color: var(--orange); }
     border-radius: 12px;
 }
 
+/* Изображение: поднято выше и увеличено */
 .showcase {
     width: 100%;
     height: 270px;
@@ -183,7 +204,8 @@ h1 span { color: var(--orange); }
     background: #ffffff08;
     transition: .4s;
     overflow: hidden;
-    margin-top: -15px;
+    position: relative;
+    top: -80px;
 }
 
 .showcase:hover {
@@ -201,13 +223,15 @@ h1 span { color: var(--orange); }
     transition: transform .5s;
 }
 
-.showcase:hover img { transform: scale(1.04); }
+.showcase:hover img {
+    transform: scale(1.04);
+}
 
 .image-caption {
     color: #777;
     font-size: 12px;
     text-align: center;
-    margin-top: 13px;
+    margin-top: -65px;
 }
 
 footer {
@@ -219,7 +243,9 @@ footer {
     font-size: 13px;
 }
 
-footer span { color: var(--orange); }
+footer span {
+    color: var(--orange);
+}
 
 @media(max-width: 900px) {
     .categories-layout {
@@ -229,6 +255,11 @@ footer span { color: var(--orange); }
     .showcase {
         max-width: 500px;
         margin: 0 auto;
+        top: 0;
+    }
+
+    .image-caption {
+        margin-top: 13px;
     }
 }
 
@@ -238,15 +269,23 @@ footer span { color: var(--orange); }
         gap: 18px;
     }
 
-    nav { gap: 17px; }
+    nav {
+        gap: 17px;
+    }
 
-    main { padding: 40px 18px; }
+    main {
+        padding: 40px 18px;
+    }
 
-    .genre-list { grid-template-columns: 1fr; }
+    .genre-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
@@ -267,6 +306,7 @@ footer span { color: var(--orange); }
 
 <main>
     <div class="top-label">PIZZAGAME COLLECTION</div>
+
     <h1>Категории <span>игр</span></h1>
 
     <p class="subtitle">
@@ -296,8 +336,10 @@ footer span { color: var(--orange); }
                         {% else %}🎮
                         {% endif %}
                     </span>
+
                     <span class="genre-name">{{ genre }}</span>
                 </div>
+
                 <span class="genre-arrow">→</span>
             </a>
             {% empty %}
@@ -305,11 +347,12 @@ footer span { color: var(--orange); }
             {% endfor %}
         </div>
 
-        <div>
+        <div class="image-column">
             <div class="showcase">
                 <img src="{% static 'games/ghost-tsushima.webp' %}"
                      alt="Ghost of Tsushima — красные клёны и озеро">
             </div>
+
             <p class="image-caption">
                 Открой свой следующий игровой мир
             </p>

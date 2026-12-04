@@ -27,8 +27,13 @@ def categories(request):
         'Головоломки',
     ]
 
+    popular_games = Game.objects.order_by('-id')[:3]
+
     return render(request, 'games/categories.html', {
-        'genres': genres
+        'genres': genres,
+        'popular_games': popular_games,
+        'total_games': Game.objects.count(),
+        'total_genres': len(genres),
     })
 
 

@@ -658,7 +658,12 @@ footer strong { color: var(--orange); }
             </div>
 
             <div class="game-info">
-                <h3>{{ game.title }}</h3>
+            <h3>
+    <a href="{% url 'game_detail' game.id %}"
+       style="color:white;text-decoration:none;">
+        {{ game.title }}
+    </a>
+</h3>
 
                 <p class="game-description">
                     {{ game.description|truncatechars:110 }}

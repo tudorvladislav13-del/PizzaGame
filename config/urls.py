@@ -7,6 +7,7 @@ from games import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('game/<int:game_id>/', views.game_detail, name='game_detail'),
 ]
 
 if settings.DEBUG:

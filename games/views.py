@@ -4,8 +4,26 @@ from .models import Game
 
 
 def home(request):
-    games = Game.objects.all()
+    games = Game.objects.order_by('-id')[:3]
     return render(request, 'games/home.html', {'games': games})
+
+
+def all_games(request):
+    games = Game.objects.all()
+    return render(request, 'games/all_games.html', {'games': games})
+
+
+def categories(request):
+    genres = Game.objects.values_list('genre', flat=True).distinct()
+    return render(request, 'games/categories.html', {'genres': genres})
+
+
+def category_games(request, genre):
+    games = Game.objects.filter(genre__iexact=genre)
+    return render(request, 'games/category_games.html', {
+        'games': games,
+        'genre': genre
+    })
 
 
 def game_detail(request, game_id):

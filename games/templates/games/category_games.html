@@ -61,21 +61,44 @@ main {
 }
 
 .hero {
-    min-height: 280px;
+    min-height: 340px;
     padding: 55px 4%;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 80% 50%, #ff713844, transparent 40%),
-        linear-gradient(115deg, #09090e, #211523 55%, #482317);
+    background: #17131a;
     border-bottom: 1px solid #33221e;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    opacity: .75;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+            rgba(9,9,14,.97) 0%,
+            rgba(9,9,14,.82) 38%,
+            rgba(9,9,14,.35) 75%,
+            rgba(9,9,14,.15) 100%),
+        linear-gradient(0deg, rgba(9,9,14,.45), transparent 60%);
+    z-index: 1;
 }
 
 .hero-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    max-width: 650px;
 }
 
 .top-label {
@@ -94,17 +117,9 @@ h1 {
 h1 span { color: var(--orange); }
 
 .hero p {
-    color: #c2c2cc;
+    color: #e0e0e5;
     line-height: 1.7;
     max-width: 520px;
-}
-
-.hero-decoration {
-    position: absolute;
-    right: 10%;
-    font-size: 150px;
-    opacity: .12;
-    filter: drop-shadow(0 0 30px var(--orange));
 }
 
 .content {
@@ -295,8 +310,21 @@ footer span { color: var(--orange); }
         justify-content: center;
     }
 
-    .hero { padding: 40px 20px; }
-    .hero-decoration { font-size: 90px; right: 5%; }
+    .hero {
+        min-height: 300px;
+        padding: 40px 20px;
+    }
+
+    .hero-bg {
+        object-position: center;
+    }
+
+    .hero::after {
+        background: linear-gradient(90deg,
+            rgba(9,9,14,.94),
+            rgba(9,9,14,.55));
+    }
+
     .content { padding: 25px 17px 45px; }
     .grid { grid-template-columns: 1fr; }
 }
@@ -318,13 +346,26 @@ footer span { color: var(--orange); }
 <main>
 
     <section class="hero">
+
+        {% if genre|lower == 'rpg' %}
+            <img class="hero-bg" src="{% static 'games/rpg-banner.jpg' %}" alt="The Witcher 3">
+
+        {% elif genre|lower == 'action rpg' or genre|lower == 'экшен rpg' %}
+            <img class="hero-bg" src="{% static 'games/action-rpg-banner.jpg' %}" alt="Elden Ring">
+
+        {% elif genre|lower == 'приключения' %}
+            <img class="hero-bg" src="{% static 'games/adventures-banner.jpg' %}" alt="Red Dead Redemption 2">
+
+        {% else %}
+            <img class="hero-bg" src="{% static 'games/ghost-tsushima.webp' %}" alt="PizzaGame">
+        {% endif %}
+
         <div class="hero-content">
             <div class="top-label">PIZZAGAME COLLECTION</div>
             <h1>Жанр <span>{{ genre }}</span></h1>
             <p>Исследуй игры этого жанра, открывай новые миры и находи свои следующие любимые проекты.</p>
         </div>
 
-        <div class="hero-decoration">🎮</div>
     </section>
 
     <div class="content">

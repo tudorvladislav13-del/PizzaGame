@@ -3,3 +3,4 @@ gunicorn
 whitenoise
 psycopg[binary]
 dj-database-url
+Pillow

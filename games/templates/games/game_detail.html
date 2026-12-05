@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -207,6 +206,133 @@ h1 {
     line-height: 1.7;
 }
 
+/* Галерея скриншотов */
+
+.gallery {
+    margin-top: 35px;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid #292933;
+    border-radius: 15px;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.gallery h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.gallery-count {
+    color: #999;
+    font-size: 13px;
+}
+
+.screenshots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.screenshot {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #09090e;
+    border: 1px solid #33313a;
+    cursor: pointer;
+}
+
+.screenshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s, filter .4s;
+}
+
+.screenshot:hover img {
+    transform: scale(1.07);
+    filter: brightness(.75);
+}
+
+.screenshot::after {
+    content: "⌕";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 45px;
+    opacity: 0;
+    transition: .3s;
+    pointer-events: none;
+}
+
+.screenshot:hover::after {
+    opacity: 1;
+}
+
+.no-screenshots {
+    padding: 35px 20px;
+    text-align: center;
+    color: #888;
+    background: #101016;
+    border: 1px dashed #393943;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+/* Просмотр большого изображения */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    padding: 35px;
+    background: rgba(0, 0, 0, .94);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 50px #000;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: .2s;
+}
+
+.lightbox-close:hover {
+    color: var(--orange);
+    transform: scale(1.15);
+}
+
 footer {
     padding: 28px;
     text-align: center;
@@ -239,6 +365,10 @@ footer {
     .game-info {
         padding: 15px 5px;
     }
+
+    .screenshot {
+        height: 180px;
+    }
 }
 
 @media(max-width: 600px) {
@@ -257,6 +387,22 @@ footer {
 
     h1 {
         font-size: 30px;
+    }
+
+    .gallery {
+        padding: 18px;
+    }
+
+    .screenshots {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        height: 210px;
+    }
+
+    .lightbox {
+        padding: 15px;
     }
 }
 </style>
@@ -319,11 +465,90 @@ footer {
         <p>{{ game.description }}</p>
     </section>
 
+    <!-- Галерея скриншотов -->
+
+    <section class="gallery">
+
+        <div class="gallery-header">
+            <h2>📸 Скриншоты</h2>
+
+            {% if game.screenshots.all %}
+                <span class="gallery-count">
+                    Галерея игры
+                </span>
+            {% endif %}
+        </div>
+
+        {% if game.screenshots.all %}
+            <div class="screenshots">
+                {% for screenshot in game.screenshots.all %}
+                    <div class="screenshot"
+                         onclick="openLightbox('{{ screenshot.image.url|escapejs }}')">
+
+                        <img
+                            src="{{ screenshot.image.url }}"
+                            alt="Скриншот игры {{ game.title }}"
+                            loading="lazy"
+                        >
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-screenshots">
+                <div style="font-size: 35px; margin-bottom: 10px;">🎮</div>
+                Скриншотов пока нет.<br>
+                Они появятся здесь после добавления через панель администратора.
+            </div>
+        {% endif %}
+
+    </section>
+
 </main>
+
+<!-- Окно просмотра -->
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+
+    <button class="lightbox-close"
+            type="button"
+            onclick="closeLightbox()">
+        &times;
+    </button>
+
+    <img id="lightbox-image" src="" alt="Увеличенный скриншот"
+         onclick="event.stopPropagation()">
+
+</div>
 
 <footer>
     © 2026 PizzaGame — Мир инди-игр
 </footer>
+
+<script>
+function openLightbox(imageUrl) {
+    const lightbox = document.getElementById('lightbox');
+    const image = document.getElementById('lightbox-image');
+
+    image.src = imageUrl;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+
+    lightbox.classList.remove('active');
+    document.getElementById('lightbox-image').src = '';
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeLightbox();
+    }
+});
+</script>
 
 </body>
 </html>

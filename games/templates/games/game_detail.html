@@ -1,128 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ game.title }} — PizzaGame</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ game.title }} — PizzaGame</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            background: #0b0b10;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+:root {
+    --bg: #0b0b10;
+    --panel: #15151d;
+    --orange: #ff7138;
+    --muted: #aaa;
+}
 
-        header {
-            padding: 22px 7%;
-            background: #15151d;
-            border-bottom: 1px solid #292933;
-        }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        header a {
-            color: #ff7138;
-            font-size: 25px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+header {
+    padding: 22px 7%;
+    background: #15151d;
+    border-bottom: 1px solid #292933;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        main {
-            max-width: 1100px;
-            margin: 45px auto;
-            padding: 20px;
-        }
+.logo {
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
+}
 
-        .cover {
-            width: 100%;
-            max-height: 480px;
-            object-fit: cover;
-            border-radius: 18px;
-            background: #202027;
-        }
+.logo span {
+    color: white;
+}
 
-        .placeholder {
-            height: 300px;
-            display: grid;
-            place-items: center;
-            background: #202027;
-            border-radius: 18px;
-            font-size: 80px;
-        }
+nav {
+    display: flex;
+    gap: 22px;
+}
 
-        h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
+nav a {
+    color: #bbb;
+    text-decoration: none;
+    transition: .2s;
+}
 
-        .genre {
-            color: #ff956d;
-            margin-bottom: 25px;
-        }
+nav a:hover {
+    color: var(--orange);
+}
 
-        .description {
-            color: #aaa;
-            font-size: 17px;
-            line-height: 1.8;
-            white-space: pre-line;
-        }
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 25px 80px;
+}
 
-        .download {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 16px 25px;
-            background: #ff7138;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
+.back {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #aaa;
+    text-decoration: none;
+    transition: .2s;
+}
 
-        .back {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #aaa;
-            text-decoration: none;
-        }
+.back:hover {
+    color: var(--orange);
+    transform: translateX(-4px);
+}
 
-        .back:hover { color: #ff7138; }
-    </style>
+.game-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid #33221e;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 80% 20%, #ff713822, transparent 45%),
+        linear-gradient(130deg, #17121b, #101016);
+    animation: appear .7s ease;
+}
+
+.cover-wrap {
+    height: 390px;
+    background: #09090e;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #33313a;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .5s;
+}
+
+.cover-wrap:hover .cover {
+    transform: scale(1.04);
+}
+
+.placeholder {
+    font-size: 85px;
+}
+
+.game-info {
+    padding: 15px 5px;
+}
+
+.label {
+    color: var(--orange);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.genre {
+    display: inline-block;
+    color: #ff956d;
+    background: #ff71381a;
+    border: 1px solid #ff713844;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.description {
+    color: #b4b4bd;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+    white-space: pre-line;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 23px;
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.download:hover {
+    background: #ff895b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #ff713833;
+}
+
+.no-file {
+    color: #999;
+    background: #202027;
+    padding: 14px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.about {
+    margin-top: 35px;
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid #292933;
+    border-radius: 15px;
+}
+
+.about h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+footer {
+    padding: 28px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #292933;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 800px) {
+    .game-hero {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .cover-wrap {
+        height: 280px;
+    }
+
+    .game-info {
+        padding: 15px 5px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    main {
+        padding: 25px 15px 55px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <a href="/">🍕 PizzaGame</a>
+    <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/games/">Все игры</a>
+        <a href="/categories/">Категории</a>
+    </nav>
 </header>
 
 <main>
-    <a href="/" class="back">← Вернуться в каталог</a>
 
-    {% if game.image %}
-        <img src="{{ game.image }}" class="cover" alt="{{ game.title }}">
-    {% else %}
-        <div class="placeholder">🎮</div>
-    {% endif %}
+    <a href="/games/" class="back">← Вернуться в каталог</a>
 
-    <h1>{{ game.title }}</h1>
+    <section class="game-hero">
 
-    <p class="genre">🎯 Жанр: {{ game.genre }}</p>
+        <div class="cover-wrap">
+            {% if game.image %}
+                <img src="{{ game.image }}" class="cover" alt="{{ game.title }}">
+            {% else %}
+                <div class="placeholder">🎮</div>
+            {% endif %}
+        </div>
 
-    <div class="description">
-        {{ game.description }}
-    </div>
+        <div class="game-info">
+            <div class="label">Игра из коллекции PizzaGame</div>
 
-    {% if game.game_file %}
-        <a href="{{ game.game_file.url }}" class="download" download>
-            Скачать игру ↓
-        </a>
-    {% else %}
-        <p style="color:#999;margin-top:25px;">
-            Файл игры пока не добавлен.
-        </p>
-    {% endif %}
+            <h1>{{ game.title }}</h1>
+
+            <span class="genre">🎯 {{ game.genre }}</span>
+
+            <div class="description">
+                {{ game.description }}
+            </div>
+
+            <div class="actions">
+                {% if game.game_file %}
+                    <a href="{{ game.game_file.url }}" class="download" download>
+                        Скачать игру ↓
+                    </a>
+                {% else %}
+                    <span class="no-file">
+                        Файл игры пока не добавлен
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+    </section>
+
+    <section class="about">
+        <h2>Об игре</h2>
+        <p>{{ game.description }}</p>
+    </section>
+
 </main>
+
+<footer>
+    © 2026 PizzaGame — Мир инди-игр
+</footer>
 
 </body>
 </html>

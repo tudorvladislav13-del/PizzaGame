@@ -1,5 +1,6 @@
 
 from django.shortcuts import render, get_object_or_404
+from django.db import models
 from .models import Game
 
 
@@ -18,12 +19,12 @@ def all_games(request):
 
 
 def categories(request):
-    # Автоматически получаем все жанры из базы данных
+    # Получаем жанры и количество игр в каждом жанре
     genres = (
         Game.objects
         .exclude(genre__exact='')
-        .values_list('genre', flat=True)
-        .distinct()
+        .values('genre')
+        .annotate(game_count=models.Count('id'))
         .order_by('genre')
     )
 
@@ -38,7 +39,6 @@ def categories(request):
 
 
 def category_games(request, genre):
-    # Показываем только игры выбранного жанра
     games = Game.objects.filter(genre__iexact=genre)
 
     return render(request, 'games/category_games.html', {

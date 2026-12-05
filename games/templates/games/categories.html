@@ -148,12 +148,19 @@ h1 span { color: var(--orange); }
     background: #ffffff0b;
     border-radius: 10px;
     font-size: 23px;
+    flex-shrink: 0;
 }
 
 .genre-name {
     color: white;
     font-size: 15px;
     font-weight: bold;
+}
+
+.genre-count {
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
 .genre-arrow {
@@ -375,23 +382,29 @@ footer span { color: var(--orange); }
         <section class="categories-layout">
             <div class="genre-list">
                 {% for genre in genres %}
-                <a class="genre" href="{% url 'category_games' genre=genre %}">
+                <a class="genre" href="{% url 'category_games' genre=genre.genre %}">
                     <div class="genre-left">
                         <span class="genre-icon">
-                            {% if genre|lower == 'экшен' %}⚔️
-                            {% elif genre|lower == 'приключения' %}🧭
-                            {% elif genre|lower == 'rpg' %}🧙
-                            {% elif genre|lower == 'хоррор' %}👻
-                            {% elif genre|lower == 'шутеры' %}🎯
-                            {% elif genre|lower == 'гонки' %}🏎️
-                            {% elif genre|lower == 'стратегии' %}♟️
-                            {% elif genre|lower == 'симуляторы' %}🎮
-                            {% elif genre|lower == 'платформеры' %}🍄
-                            {% elif genre|lower == 'головоломки' %}🧩
+                            {% if genre.genre|lower == 'экшен' %}⚔️
+                            {% elif genre.genre|lower == 'экшен rpg' %}⚔️
+                            {% elif genre.genre|lower == 'приключения' %}🧭
+                            {% elif genre.genre|lower == 'rpg' %}🧙
+                            {% elif genre.genre|lower == 'хоррор' %}👻
+                            {% elif genre.genre|lower == 'шутеры' %}🎯
+                            {% elif genre.genre|lower == 'гонки' %}🏎️
+                            {% elif genre.genre|lower == 'стратегии' %}♟️
+                            {% elif genre.genre|lower == 'симуляторы' %}🎮
+                            {% elif genre.genre|lower == 'платформеры' %}🍄
+                            {% elif genre.genre|lower == 'головоломки' %}🧩
                             {% else %}🎮
                             {% endif %}
                         </span>
-                        <span class="genre-name">{{ genre }}</span>
+                        <div>
+                            <div class="genre-name">{{ genre.genre }}</div>
+                            <div class="genre-count">
+                                {{ genre.game_count }} игр
+                            </div>
+                        </div>
                     </div>
                     <span class="genre-arrow">→</span>
                 </a>

@@ -1,0 +1,327 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Избранное — PizzaGame</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b0b10;
+    --panel: #15151d;
+    --orange: #ff7a18;
+    --text: #f5f5f7;
+    --muted: #9999a5;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111117;
+    border-bottom: 1px solid #292933;
+}
+
+.logo {
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--orange);
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: var(--orange);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--panel);
+    border: 1px solid #292933;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--orange);
+}
+
+.cover {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    padding: 18px;
+}
+
+.info h3 {
+    margin: 0 0 9px;
+    font-size: 19px;
+}
+
+.genre {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.details a {
+    color: white;
+    background: var(--orange);
+    padding: 9px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,.75);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.favorite-btn.active {
+    color: #ff4545;
+}
+
+.empty {
+    text-align: center;
+    padding: 75px 20px;
+    background: var(--panel);
+    border: 1px solid #292933;
+    border-radius: 15px;
+}
+
+.empty .heart {
+    font-size: 65px;
+    color: #ff4545;
+}
+
+.empty h2 {
+    font-size: 25px;
+}
+
+.empty p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.empty a {
+    display: inline-block;
+    margin-top: 15px;
+    background: var(--orange);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+    border-top: 1px solid #292933;
+    margin-top: 70px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">🍕 PizzaGame</a>
+
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/games/">Все игры</a>
+        <a href="/categories/">Категории</a>
+        <a href="/favorites/" class="active">❤️ Избранное</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>❤️ Моё <span>избранное</span></h1>
+    <p class="subtitle">Игры, которые ты сохранил для себя</p>
+
+    <div class="games-grid" id="gamesGrid">
+
+        {% for game in games %}
+        <article class="game-card" data-game-id="{{ game.id }}">
+            <div class="cover">
+                <img src="{{ game.image.url }}" alt="{{ game.title }}">
+
+                <button
+                    type="button"
+                    class="favorite-btn active"
+                    data-game-id="{{ game.id }}"
+                    title="Убрать из избранного"
+                >♥</button>
+            </div>
+
+            <div class="info">
+                <h3>{{ game.title }}</h3>
+                <div class="genre">{{ game.genre }}</div>
+
+                <div class="details">
+                    <a href="{% url 'game_detail' game.id %}">Подробнее →</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+
+    </div>
+
+    <div class="empty" id="emptyMessage" style="display:none;">
+        <div class="heart">♡</div>
+        <h2>Здесь пока пусто</h2>
+        <p>Добавляй игры в избранное, нажимая на сердечко ❤️</p>
+        <a href="/games/">Перейти ко всем играм</a>
+    </div>
+</main>
+
+<footer>
+    © 2026 PizzaGame — Твоя игровая коллекция
+</footer>
+
+<script>
+const FAVORITES_KEY = 'pizzagame_favorites';
+
+function getFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+        return Array.isArray(saved) ? saved.map(String) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function updateFavoritesPage() {
+    const favorites = getFavorites();
+    const cards = document.querySelectorAll('.game-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const gameId = card.dataset.gameId;
+        const isFavorite = favorites.includes(gameId);
+
+        card.style.display = isFavorite ? '' : 'none';
+
+        if (isFavorite) {
+            visibleCount++;
+        }
+    });
+
+    document.getElementById('emptyMessage').style.display =
+        visibleCount === 0 ? 'block' : 'none';
+}
+
+document.querySelectorAll('.favorite-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const gameId = this.dataset.gameId;
+        const favorites = getFavorites();
+        const updated = favorites.filter(id => id !== gameId);
+
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+
+        updateFavoritesPage();
+    });
+});
+
+updateFavoritesPage();
+</script>
+
+</body>
+</html>

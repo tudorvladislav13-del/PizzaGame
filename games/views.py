@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, get_object_or_404
 from django.db import models
 from .models import Game
@@ -18,8 +17,14 @@ def all_games(request):
     })
 
 
+def favorites(request):
+    games = Game.objects.all()
+    return render(request, 'games/favorites.html', {
+        'games': games
+    })
+
+
 def categories(request):
-    # Получаем жанры и количество игр в каждом жанре
     genres = (
         Game.objects
         .exclude(genre__exact='')

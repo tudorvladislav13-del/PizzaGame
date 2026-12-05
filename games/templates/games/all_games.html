@@ -152,6 +152,7 @@ h1 {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    position: relative;
 }
 
 .cover img {
@@ -168,6 +169,37 @@ h1 {
 .no-image {
     font-size: 55px;
     color: #777;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #ffffff33;
+    border-radius: 50%;
+    background: #111119dd;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
+    transition: .25s;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+    background: #ff7138;
+}
+
+.favorite-btn.active {
+    color: #ff4d6d;
+    border-color: #ff4d6d;
+    background: #29121c;
+}
+
+.favorite-btn.pop {
+    animation: heartPop .3s ease;
 }
 
 .info { padding: 20px; }
@@ -235,6 +267,10 @@ footer {
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes heartPop {
+    50% { transform: scale(1.3); }
+}
+
 @media(max-width: 600px) {
     header { flex-direction: column; gap: 18px; }
     nav { gap: 15px; }
@@ -281,7 +317,9 @@ footer {
         </select>
     </div>
 
-    <p class="count">Найдено игр: <span id="gameCount">{{ games|length }}</span></p>
+    <p class="count">
+        Найдено игр: <span id="gameCount">{{ games|length }}</span>
+    </p>
 
     <div class="game-list" id="gameList">
 
@@ -291,11 +329,21 @@ footer {
                  data-genre="{{ game.genre|lower }}">
 
             <div class="cover">
+
+                <button
+                    type="button"
+                    class="favorite-btn"
+                    data-game-id="{{ game.id }}"
+                    aria-label="Добавить в избранное"
+                    title="Добавить в избранное"
+                >♡</button>
+
                 {% if game.image %}
                     <img src="{{ game.image }}" alt="{{ game.title }}" loading="lazy">
                 {% else %}
                     <div class="no-image">🎮</div>
                 {% endif %}
+
             </div>
 
             <div class="info">
@@ -356,8 +404,62 @@ function filterGames() {
     noResults.classList.toggle('hidden', visible !== 0);
 }
 
+// ИЗБРАННОЕ
+
+const FAVORITES_KEY = 'pizzagame_favorites';
+
+function getFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+        return Array.isArray(saved) ? saved.map(String) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function updateFavoriteButtons() {
+    const favorites = getFavorites();
+
+    document.querySelectorAll('.favorite-btn').forEach(button => {
+        const isFavorite = favorites.includes(button.dataset.gameId);
+
+        button.classList.toggle('active', isFavorite);
+        button.textContent = isFavorite ? '♥' : '♡';
+        button.title = isFavorite
+            ? 'Убрать из избранного'
+            : 'Добавить в избранное';
+        button.setAttribute(
+            'aria-label',
+            button.title
+        );
+    });
+}
+
+document.querySelectorAll('.favorite-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const gameId = this.dataset.gameId;
+        let favorites = getFavorites();
+
+        if (favorites.includes(gameId)) {
+            favorites = favorites.filter(id => id !== gameId);
+        } else {
+            favorites.push(gameId);
+        }
+
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+
+        updateFavoriteButtons();
+
+        this.classList.remove('pop');
+        void this.offsetWidth;
+        this.classList.add('pop');
+    });
+});
+
 search.addEventListener('input', filterGames);
 genreFilter.addEventListener('change', filterGames);
+
+updateFavoriteButtons();
 </script>
 
 </body>

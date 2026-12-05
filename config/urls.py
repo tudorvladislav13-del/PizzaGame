@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from django.urls import path
 from django.conf import settings
@@ -10,6 +9,7 @@ urlpatterns = [
 
     path('', views.home, name='home'),
     path('games/', views.all_games, name='all_games'),
+    path('favorites/', views.favorites, name='favorites'),
     path('categories/', views.categories, name='categories'),
     path('category/<str:genre>/', views.category_games, name='category_games'),
     path('about/', views.about, name='about'),

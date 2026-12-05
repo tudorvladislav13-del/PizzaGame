@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -206,7 +207,7 @@ h1 {
     line-height: 1.7;
 }
 
-/* Галерея скриншотов */
+/* Галерея */
 
 .gallery {
     margin-top: 35px;
@@ -291,15 +292,15 @@ h1 {
     line-height: 1.7;
 }
 
-/* Просмотр большого изображения */
+/* Большой просмотр */
 
 .lightbox {
     display: none;
     position: fixed;
     z-index: 1000;
     inset: 0;
-    padding: 35px;
-    background: rgba(0, 0, 0, .94);
+    padding: 65px 90px;
+    background: rgba(0, 0, 0, .96);
     align-items: center;
     justify-content: center;
 }
@@ -309,28 +310,71 @@ h1 {
 }
 
 .lightbox img {
-    max-width: 95%;
-    max-height: 85vh;
+    max-width: 100%;
+    max-height: 82vh;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 10px 50px #000;
+    user-select: none;
 }
 
 .lightbox-close {
     position: absolute;
-    top: 20px;
-    right: 30px;
+    top: 18px;
+    right: 28px;
     color: white;
     font-size: 42px;
     cursor: pointer;
     background: none;
     border: none;
     transition: .2s;
+    z-index: 2;
 }
 
 .lightbox-close:hover {
     color: var(--orange);
     transform: scale(1.15);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55px;
+    height: 65px;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    background: #ffffff12;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    transition: .2s;
+    z-index: 2;
+}
+
+.lightbox-nav:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.lightbox-prev {
+    left: 22px;
+}
+
+.lightbox-next {
+    right: 22px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ddd;
+    background: #ffffff16;
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 14px;
 }
 
 footer {
@@ -402,7 +446,26 @@ footer {
     }
 
     .lightbox {
-        padding: 15px;
+        padding: 55px 48px;
+    }
+
+    .lightbox-nav {
+        width: 38px;
+        height: 50px;
+        font-size: 25px;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .lightbox-close {
+        top: 8px;
+        right: 12px;
     }
 }
 </style>
@@ -467,23 +530,24 @@ footer {
 
     <!-- Галерея скриншотов -->
 
+    {% with screenshots=game.screenshots.all %}
     <section class="gallery">
 
         <div class="gallery-header">
             <h2>📸 Скриншоты</h2>
 
-            {% if game.screenshots.all %}
+            {% if screenshots %}
                 <span class="gallery-count">
-                    Галерея игры
+                    {{ screenshots|length }} изображений
                 </span>
             {% endif %}
         </div>
 
-        {% if game.screenshots.all %}
+        {% if screenshots %}
             <div class="screenshots">
-                {% for screenshot in game.screenshots.all %}
+                {% for screenshot in screenshots %}
                     <div class="screenshot"
-                         onclick="openLightbox('{{ screenshot.image.url|escapejs }}')">
+                         data-index="{{ forloop.counter0 }}"></div>
 
                         <img
                             src="{{ screenshot.image.url }}"
@@ -503,21 +567,43 @@ footer {
         {% endif %}
 
     </section>
+    {% endwith %}
 
 </main>
 
-<!-- Окно просмотра -->
+<!-- Окно просмотра скриншотов -->
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
 
     <button class="lightbox-close"
             type="button"
-            onclick="closeLightbox()">
+            aria-label="Закрыть"
+            onclick="event.stopPropagation(); closeLightbox();">
         &times;
     </button>
 
-    <img id="lightbox-image" src="" alt="Увеличенный скриншот"
+    <button class="lightbox-nav lightbox-prev"
+            type="button"
+            aria-label="Предыдущий скриншот"
+            onclick="event.stopPropagation(); changeScreenshot(-1);">
+        &#10094;
+    </button>
+
+    <img id="lightbox-image"
+         src=""
+         alt="Увеличенный скриншот"
          onclick="event.stopPropagation()">
+
+    <button class="lightbox-nav lightbox-next"
+            type="button"
+            aria-label="Следующий скриншот"
+            onclick="event.stopPropagation(); changeScreenshot(1);">
+        &#10095;
+    </button>
+
+    <div class="lightbox-counter" id="lightbox-counter">
+        1 / 1
+    </div>
 
 </div>
 
@@ -526,26 +612,87 @@ footer {
 </footer>
 
 <script>
-function openLightbox(imageUrl) {
-    const lightbox = document.getElementById('lightbox');
-    const image = document.getElementById('lightbox-image');
+const screenshotImages = Array.from(
+    document.querySelectorAll('.screenshot img')
+).map(img => img.src);
 
-    image.src = imageUrl;
+let currentScreenshot = 0;
+document.querySelectorAll('.screenshot').forEach(item => {
+    item.addEventListener('click', function() {
+        openLightbox(Number(this.dataset.index));
+    });
+});
+
+function openLightbox(index) {
+    if (screenshotImages.length === 0) {
+        return;
+    }
+
+    currentScreenshot = index;
+
+    const lightbox = document.getElementById('lightbox');
+
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
+
+    showScreenshot();
+}
+
+function showScreenshot() {
+    const image = document.getElementById('lightbox-image');
+    const counter = document.getElementById('lightbox-counter');
+
+    image.src = screenshotImages[currentScreenshot];
+
+    counter.textContent =
+        (currentScreenshot + 1) + ' / ' + screenshotImages.length;
+}
+
+function changeScreenshot(direction) {
+    if (screenshotImages.length <= 1) {
+        return;
+    }
+
+    currentScreenshot += direction;
+
+    if (currentScreenshot >= screenshotImages.length) {
+        currentScreenshot = 0;
+    }
+
+    if (currentScreenshot < 0) {
+        currentScreenshot = screenshotImages.length - 1;
+    }
+
+    showScreenshot();
 }
 
 function closeLightbox() {
     const lightbox = document.getElementById('lightbox');
 
     lightbox.classList.remove('active');
+
     document.getElementById('lightbox-image').src = '';
+
     document.body.style.overflow = '';
 }
 
 document.addEventListener('keydown', function(event) {
+    const lightbox = document.getElementById('lightbox');
+
+    if (!lightbox.classList.contains('active')) {
+        return;
+    }
+
     if (event.key === 'Escape') {
         closeLightbox();
+    }
+
+    if (event.key === 'ArrowRight') {
+        changeScreenshot(1);
+    }
+
+    if (event.key === 'ArrowLeft') {
+        changeScreenshot(-1);
     }
 });
 </script>

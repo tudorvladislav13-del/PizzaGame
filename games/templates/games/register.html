@@ -1,0 +1,166 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="{% static 'games/favicon.ico' %}">
+<title>Регистрация — PizzaGame</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b10;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 430px;
+    background: #15151d;
+    border: 1px solid #292936;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.35);
+}
+
+.logo {
+    text-align: center;
+    color: #ff7138;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9999a8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    color: #d5d5df;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #20202a;
+    border: 1px solid #353542;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff7138;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #ff7138;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #ff8958;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #9999a8;
+    font-size: 14px;
+}
+
+.footer a {
+    color: #ff7138;
+    text-decoration: none;
+}
+
+.errorlist {
+    color: #ff7777;
+    font-size: 13px;
+    list-style: none;
+    margin-top: 7px;
+}
+
+@media (max-width: 480px) {
+    .register-box {
+        padding: 25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+    <div class="logo">🍕 PizzaGame</div>
+
+    <h1>Создать аккаунт</h1>
+    <p class="subtitle">Присоединяйся к миру инди-игр</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+            {{ field }}
+
+            {% for error in field.errors %}
+                <p class="errorlist">{{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <div class="footer">
+        Уже есть аккаунт?
+        <a href="{% url 'login' %}">Войти</a>
+    </div>
+</div>
+
+</body>
+</html>

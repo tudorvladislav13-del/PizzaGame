@@ -1,8 +1,10 @@
+
 from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from games import views
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -14,6 +16,12 @@ urlpatterns = [
     path('category/<str:genre>/', views.category_games, name='category_games'),
     path('about/', views.about, name='about'),
     path('game/<int:game_id>/', views.game_detail, name='game_detail'),
+
+    path('register/', views.register, name='register'),
+    path('login/', auth_views.LoginView.as_view(
+        template_name='games/login.html'
+    ), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]
 
 if settings.DEBUG:

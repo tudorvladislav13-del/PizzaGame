@@ -1,0 +1,151 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="{% static 'games/favicon.ico' %}">
+<title>Вход — PizzaGame</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b10;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    background: #15151d;
+    border: 1px solid #292936;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.35);
+}
+
+.logo {
+    text-align: center;
+    color: #ff7138;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9999a8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    color: #d5d5df;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #20202a;
+    border: 1px solid #353542;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff7138;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #ff7138;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff8958;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #9999a8;
+    font-size: 14px;
+}
+
+.footer a {
+    color: #ff7138;
+    text-decoration: none;
+}
+
+.error {
+    color: #ff7777;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <div class="logo">🍕 PizzaGame</div>
+
+    <h1>С возвращением!</h1>
+    <p class="subtitle">Войди в свой аккаунт</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <p class="error">Неверный логин или пароль.</p>
+        {% endif %}
+
+        <label for="id_username">Имя пользователя</label>
+        <input type="text" name="username" id="id_username" required>
+
+        <label for="id_password">Пароль</label>
+        <input type="password" name="password" id="id_password" required>
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <div class="footer">
+        Нет аккаунта?
+        <a href="{% url 'register' %}">Зарегистрироваться</a>
+    </div>
+</div>
+
+</body>
+</html>

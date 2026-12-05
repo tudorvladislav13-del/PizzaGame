@@ -1,5 +1,8 @@
-from django.shortcuts import render, get_object_or_404
+
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db import models
+from django.contrib.auth.forms import UserCreationForm
+
 from .models import Game
 
 
@@ -61,4 +64,19 @@ def game_detail(request, game_id):
 
     return render(request, 'games/game_detail.html', {
         'game': game
+    })
+
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'games/register.html', {
+        'form': form
     })

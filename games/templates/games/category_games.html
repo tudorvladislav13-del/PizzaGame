@@ -1,0 +1,75 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ genre }} — PizzaGame</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#09090e; color:white; font-family:Arial,sans-serif; }
+header { padding:22px 5%; background:#111117; border-bottom:1px solid #292933; display:flex; justify-content:space-between; align-items:center; }
+.logo { color:#ff7138; font-size:26px; font-weight:900; text-decoration:none; }
+.logo span { color:white; }
+nav { display:flex; gap:25px; }
+nav a { color:#aaa; text-decoration:none; }
+nav a:hover { color:#ff7138; }
+main { max-width:1350px; margin:auto; padding:55px 4%; }
+.back { color:#ff7138; text-decoration:none; }
+h1 { font-size:clamp(35px,5vw,55px); margin:25px 0 12px; }
+h1 span { color:#ff7138; }
+.subtitle { color:#aaa; margin-bottom:35px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.card { background:#15151d; border:1px solid #292933; border-radius:15px; overflow:hidden; transition:.3s; }
+.card:hover { transform:translateY(-6px); border-color:#ff7138; box-shadow:0 8px 25px #ff713822; }
+.cover { height:200px; background:#222; }
+.cover img { width:100%; height:100%; object-fit:contain; }
+.info { padding:18px; }
+.info h2 { font-size:19px; margin-bottom:15px; }
+.genre { color:#ff7138; font-size:13px; margin-bottom:18px; }
+.details { display:inline-block; padding:10px 16px; border:1px solid #ff7138; border-radius:8px; color:#ff7138; text-decoration:none; transition:.3s; }
+.details:hover { background:#ff7138; color:white; }
+.empty { background:#15151d; border:1px solid #292933; border-radius:14px; padding:30px; color:#aaa; grid-column:1/-1; }
+footer { border-top:1px solid #292933; padding:25px; text-align:center; color:#777; }
+@media(max-width:850px) { .grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:550px) { header { flex-direction:column; gap:18px; } .grid { grid-template-columns:1fr; } nav { gap:15px; flex-wrap:wrap; justify-content:center; } }
+</style>
+</head>
+<body>
+<header>
+    <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/games/">Все игры</a>
+        <a href="/categories/">Категории</a>
+    </nav>
+</header>
+<main>
+    <a href="/categories/" class="back">← Все категории</a>
+    <h1>Жанр <span>{{ genre }}</span></h1>
+    <p class="subtitle">Игры выбранного жанра в PizzaGame</p>
+    <section class="grid">
+        {% for game in games %}
+        <article class="card">
+            <div class="cover">
+                {% if game.image %}
+                <img src="{{ game.image }}" alt="{{ game.title }}">
+                {% else %}
+                <img src="{% static 'games/ghost-tsushima.webp' %}" alt="{{ game.title }}">
+                {% endif %}
+            </div>
+            <div class="info">
+                <h2>{{ game.title }}</h2>
+                <div class="genre">{{ game.genre }}</div>
+                <a class="details" href="{% url 'game_detail' game.id %}">Подробнее →</a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty">В этой категории пока нет игр. Скоро здесь появятся новые проекты!</div>
+        {% endfor %}
+    </section>
+</main>
+<footer>© 2026 PizzaGame — Играй. Исследуй. Открывай.</footer>
+</body>
+</html>

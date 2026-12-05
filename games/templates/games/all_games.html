@@ -9,10 +9,19 @@
 <style>
 * { box-sizing: border-box; }
 
+:root {
+    --bg: #0b0b10;
+    --panel: #15151d;
+    --panel2: #1d1d27;
+    --orange: #ff7138;
+    --text: #fff;
+    --muted: #999;
+}
+
 body {
     margin: 0;
-    background: #0b0b10;
-    color: white;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
 }
 
@@ -23,10 +32,13 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .logo {
-    color: #ff7138;
+    color: var(--orange);
     font-size: 25px;
     font-weight: 900;
     text-decoration: none;
@@ -39,89 +51,198 @@ nav { display: flex; gap: 22px; }
 nav a {
     color: #bbb;
     text-decoration: none;
+    transition: .2s;
 }
 
-nav a:hover { color: #ff7138; }
+nav a:hover { color: var(--orange); }
 
 main {
     max-width: 1300px;
     margin: auto;
-    padding: 45px 25px;
+    padding: 50px 25px 80px;
 }
 
-h1 { font-size: 38px; }
+.hero {
+    padding: 35px;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 85% 40%, #ff713844, transparent 40%),
+        linear-gradient(120deg, #17121b, #26151a, #111119);
+    border: 1px solid #33221e;
+    animation: appear .7s ease;
+}
 
-.subtitle { color: #999; }
+h1 {
+    font-size: 40px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 16px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.search, .filter {
+    background: var(--panel);
+    color: white;
+    border: 1px solid #343440;
+    border-radius: 10px;
+    padding: 15px 17px;
+    font-size: 15px;
+    outline: none;
+    transition: .2s;
+}
+
+.search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filter {
+    min-width: 190px;
+    cursor: pointer;
+}
+
+.search:focus, .filter:focus {
+    border-color: var(--orange);
+}
+
+.count {
+    color: var(--muted);
+    margin: 28px 0 0;
+    font-size: 14px;
+}
+
+.count span { color: var(--orange); font-weight: bold; }
 
 .game-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 22px;
-    margin-top: 35px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 22px;
 }
 
 .game {
-    background: #15151d;
+    background: var(--panel);
     border: 1px solid #292933;
-    border-radius: 13px;
+    border-radius: 15px;
     overflow: hidden;
-    transition: .3s;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    animation: appear .6s ease both;
 }
 
 .game:hover {
-    transform: translateY(-6px);
-    border-color: #ff7138;
+    transform: translateY(-7px);
+    border-color: var(--orange);
+    box-shadow: 0 12px 35px #ff71381c;
 }
 
-.game img {
+.cover {
+    height: 185px;
+    background: #101016;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cover img {
     width: 100%;
-    height: 175px;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .4s;
+}
+
+.game:hover .cover img {
+    transform: scale(1.04);
 }
 
 .no-image {
-    height: 175px;
-    display: grid;
-    place-items: center;
-    background: #22222c;
-    font-size: 50px;
+    font-size: 55px;
+    color: #777;
 }
 
-.info { padding: 18px; }
+.info { padding: 20px; }
 
-.info h3 { margin-top: 0; }
+.info h3 {
+    margin: 0 0 12px;
+    font-size: 19px;
+}
 
 .info p {
-    color: #999;
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
+    min-height: 66px;
 }
 
 .genre {
+    display: inline-block;
     color: #ff956d;
+    background: #ff71381a;
+    border: 1px solid #ff713833;
+    border-radius: 20px;
+    padding: 6px 11px;
     font-size: 12px;
 }
 
 .details {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 11px 15px;
-    background: #ff7138;
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 12px;
+    background: var(--orange);
     color: white;
-    border-radius: 7px;
+    border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
+    transition: .2s;
+}
+
+.details:hover {
+    background: #ff895b;
+    transform: scale(1.02);
 }
 
 .empty {
-    color: #999;
-    margin-top: 40px;
+    color: var(--muted);
+    text-align: center;
+    padding: 40px;
+    background: var(--panel);
+    border-radius: 12px;
+    grid-column: 1 / -1;
+}
+
+.hidden { display: none !important; }
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 28px;
+    border-top: 1px solid #292933;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @media(max-width: 600px) {
     header { flex-direction: column; gap: 18px; }
     nav { gap: 15px; }
     h1 { font-size: 30px; }
+    main { padding: 30px 16px 60px; }
+    .hero { padding: 25px; }
+    .toolbar { flex-direction: column; }
+    .search, .filter { width: 100%; }
 }
 </style>
 </head>
@@ -130,7 +251,6 @@ h1 { font-size: 38px; }
 
 <header>
     <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
-
     <nav>
         <a href="/">Главная</a>
         <a href="/games/">Все игры</a>
@@ -139,38 +259,106 @@ h1 { font-size: 38px; }
 </header>
 
 <main>
-    <h1>🎮 Все игры</h1>
-    <p class="subtitle">Вся игровая коллекция PizzaGame в одном месте.</p>
 
-    <div class="game-list">
+    <section class="hero">
+        <h1>🎮 Все игры</h1>
+        <p class="subtitle">Вся игровая коллекция PizzaGame в одном месте.</p>
+    </section>
+
+    <div class="toolbar">
+        <input
+            type="search"
+            id="search"
+            class="search"
+            placeholder="🔍 Найти игру..."
+        >
+
+        <select id="genreFilter" class="filter">
+            <option value="">Все жанры</option>
+            {% for game in games %}
+            <option value="{{ game.genre|lower }}">{{ game.genre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <p class="count">Найдено игр: <span id="gameCount">{{ games|length }}</span></p>
+
+    <div class="game-list" id="gameList">
+
         {% for game in games %}
-        <article class="game">
+        <article class="game"
+                 data-title="{{ game.title|lower }}"
+                 data-genre="{{ game.genre|lower }}">
 
-            {% if game.image %}
-                <img src="{{ game.image }}" alt="{{ game.title }}">
-            {% else %}
-                <div class="no-image">🎮</div>
-            {% endif %}
+            <div class="cover">
+                {% if game.image %}
+                    <img src="{{ game.image }}" alt="{{ game.title }}" loading="lazy">
+                {% else %}
+                    <div class="no-image">🎮</div>
+                {% endif %}
+            </div>
 
             <div class="info">
                 <h3>{{ game.title }}</h3>
+                <p>{{ game.description|truncatechars:110 }}</p>
+                <span class="genre">{{ game.genre }}</span>
 
-                <p>{{ game.description|truncatechars:100 }}</p>
-
-                <div class="genre">{{ game.genre }}</div>
-
-                <a class="details"
-                   href="{% url 'game_detail' game.id %}">
+                <a class="details" href="{% url 'game_detail' game.id %}">
                     Подробнее →
                 </a>
             </div>
 
         </article>
         {% empty %}
-            <p class="empty">Пока игр нет. Скоро они появятся!</p>
+        <p class="empty">Пока игр нет. Скоро они появятся!</p>
         {% endfor %}
+
+        <p class="empty hidden" id="noResults">
+            😕 Игры не найдены. Попробуй изменить поиск.
+        </p>
+
     </div>
+
 </main>
+
+<footer>
+    © 2026 PizzaGame — Мир инди-игр
+</footer>
+
+<script>
+const search = document.getElementById('search');
+const genreFilter = document.getElementById('genreFilter');
+const games = document.querySelectorAll('.game');
+const count = document.getElementById('gameCount');
+const noResults = document.getElementById('noResults');
+
+function filterGames() {
+    const query = search.value.toLowerCase().trim();
+    const genre = genreFilter.value;
+    let visible = 0;
+
+    games.forEach(game => {
+        const title = game.dataset.title;
+        const gameGenre = game.dataset.genre;
+
+        const matchesTitle = title.includes(query);
+        const matchesGenre = !genre || gameGenre === genre;
+
+        if (matchesTitle && matchesGenre) {
+            game.classList.remove('hidden');
+            visible++;
+        } else {
+            game.classList.add('hidden');
+        }
+    });
+
+    count.textContent = visible;
+    noResults.classList.toggle('hidden', visible !== 0);
+}
+
+search.addEventListener('input', filterGames);
+genreFilter.addEventListener('change', filterGames);
+</script>
 
 </body>
 </html>

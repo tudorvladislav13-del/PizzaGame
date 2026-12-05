@@ -1,4 +1,4 @@
-```html
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
@@ -68,6 +68,29 @@ nav a:hover, nav a.current { color: var(--orange); }
     transition: .25s;
 }
 .header-button:hover { background: #ff8958; transform: translateY(-2px); }
+.auth-button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--orange);
+    color: var(--orange) !important;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.auth-button:hover {
+    background: var(--orange);
+    color: white !important;
+}
+
+.auth-form {
+    display: inline;
+}
+
+.auth-form button {
+    background: transparent;
+    cursor: pointer;
+}
 
 .layout {
     display: grid;
@@ -476,13 +499,26 @@ footer strong { color: var(--orange); }
 <header>
     <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
     <nav>
-        <a href="/" class="current">Главная</a>
-        <a href="/games/">Все игры</a>
-        <a href="/favorites/">❤️ Избранное</a>
-        <a href="/categories/">Категории</a>
-        <a href="/about/">О проекте</a>
-        <a href="/admin/" class="header-button">Админка</a>
-    </nav>
+    <a href="/" class="current">Главная</a>
+    <a href="/games/">Все игры</a>
+    <a href="/favorites/">❤️ Избранное</a>
+    <a href="/categories/">Категории</a>
+    <a href="/about/">О проекте</a>
+
+    {% if user.is_authenticated %}
+        <a href="#" class="auth-button">👤 {{ user.username }}</a>
+
+        <form method="POST" action="{% url 'logout' %}" class="auth-form">
+            {% csrf_token %}
+            <button type="submit" class="auth-button">Выйти</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}" class="auth-button">Войти</a>
+        <a href="{% url 'register' %}" class="auth-button">Регистрация</a>
+    {% endif %}
+
+    <a href="/admin/" class="header-button">Админка</a>
+</nav>
 </header>
 
 <div class="layout">

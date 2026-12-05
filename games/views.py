@@ -5,27 +5,27 @@ from .models import Game
 
 def home(request):
     games = Game.objects.order_by('-id')[:3]
-    return render(request, 'games/home.html', {'games': games})
+    return render(request, 'games/home.html', {
+        'games': games
+    })
 
 
 def all_games(request):
     games = Game.objects.all()
-    return render(request, 'games/all_games.html', {'games': games})
+    return render(request, 'games/all_games.html', {
+        'games': games
+    })
 
 
 def categories(request):
-    genres = [
-        'Экшен',
-        'Приключения',
-        'RPG',
-        'Хоррор',
-        'Шутеры',
-        'Гонки',
-        'Стратегии',
-        'Симуляторы',
-        'Платформеры',
-        'Головоломки',
-    ]
+    # Автоматически получаем все жанры из базы данных
+    genres = (
+        Game.objects
+        .exclude(genre__exact='')
+        .values_list('genre', flat=True)
+        .distinct()
+        .order_by('genre')
+    )
 
     popular_games = Game.objects.order_by('-id')[:3]
 
@@ -38,10 +38,12 @@ def categories(request):
 
 
 def category_games(request, genre):
+    # Показываем только игры выбранного жанра
     games = Game.objects.filter(genre__iexact=genre)
+
     return render(request, 'games/category_games.html', {
         'games': games,
-        'genre': genre
+        'genre': genre,
     })
 
 
@@ -51,4 +53,7 @@ def about(request):
 
 def game_detail(request, game_id):
     game = get_object_or_404(Game, id=game_id)
-    return render(request, 'games/game_detail.html', {'game': game})
+
+    return render(request, 'games/game_detail.html', {
+        'game': game
+    })

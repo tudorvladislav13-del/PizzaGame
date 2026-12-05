@@ -5,578 +5,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Категории — PizzaGame</title>
+<title>{{ genre }} — PizzaGame</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    --orange: #ff7138;
-    --bg: #09090e;
-    --panel: #15151d;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    background: var(--bg);
+    background: #09090e;
     color: white;
     font-family: Arial, sans-serif;
 }
 
 header {
-    height: 75px;
-    padding: 0 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    padding: 22px 5%;
     background: #111117;
     border-bottom: 1px solid #292933;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-    color: var(--orange);
-    font-size: 27px;
+    color: #ff7138;
+    font-size: 26px;
     font-weight: 900;
     text-decoration: none;
 }
 
 .logo span { color: white; }
 
-nav {
-    display: flex;
-    gap: 35px;
-}
+nav { display: flex; gap: 25px; }
 
 nav a {
     color: #aaa;
     text-decoration: none;
-    transition: .3s;
 }
 
-nav a:hover,
-nav a.active {
-    color: var(--orange);
-}
+nav a:hover { color: #ff7138; }
 
 main {
-    max-width: 1450px;
+    max-width: 1350px;
     margin: auto;
-}
-
-.hero {
-    min-height: 300px;
     padding: 55px 4%;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 80% 50%, #ff713855, transparent 40%),
-        linear-gradient(115deg, #09090e, #211523 55%, #482317);
-    border-bottom: 1px solid #33221e;
 }
 
-.hero-content {
-    max-width: 520px;
-}
-
-.top-label {
-    color: var(--orange);
-    font-size: 13px;
-    letter-spacing: 4px;
-    font-weight: bold;
-    margin-bottom: 13px;
+.back {
+    color: #ff7138;
+    text-decoration: none;
 }
 
 h1 {
-    font-size: clamp(38px, 5vw, 58px);
-    margin-bottom: 12px;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 25px 0 12px;
 }
 
-h1 span { color: var(--orange); }
+h1 span { color: #ff7138; }
 
-.hero p {
-    color: #c2c2cc;
-    line-height: 1.7;
-    max-width: 470px;
-}
+.subtitle { color: #aaa; margin-bottom: 35px; }
 
-.orange-line {
-    width: 120px;
-    height: 4px;
-    border-radius: 10px;
-    background: var(--orange);
-    margin-top: 20px;
-    box-shadow: 0 0 18px #ff713866;
-}
-
-.content {
-    padding: 30px 4% 50px;
-}
-
-.categories-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 35px;
-    align-items: center;
-}
-
-.genre-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.genre {
-    min-height: 76px;
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--panel);
-    border: 1px solid #292933;
-    border-radius: 13px;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.genre:hover {
-    transform: translateY(-4px);
-    border-color: var(--orange);
-    background: #ff713812;
-    box-shadow: 0 5px 22px #ff713822;
-}
-
-.genre-left {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.genre-icon {
-    width: 39px;
-    height: 39px;
-    display: grid;
-    place-items: center;
-    background: #ffffff0b;
-    border-radius: 10px;
-    font-size: 23px;
-}
-
-.genre-name {
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.genre-arrow {
-    color: var(--orange);
-    font-size: 22px;
-}
-
-.showcase {
-    padding: 7px;
-    border: 1px solid var(--orange);
-    border-radius: 17px;
-    background: #15151d;
-    box-shadow: 0 0 18px #ff713833;
-    transition: .3s;
-}
-
-.showcase:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 30px #ff713855;
-}
-
-.showcase img {
-    display: block;
-    width: 100%;
-    height: 245px;
-    object-fit: cover;
-    border-radius: 11px;
-}
-
-.image-caption {
-    text-align: center;
-    color: #aaa;
-    font-size: 12px;
-    padding: 12px 5px 7px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 45px 0 20px;
-}
-
-.section-heading h2 {
-    font-size: 27px;
-}
-
-.section-heading h2 span {
-    color: var(--orange);
-}
-
-.section-heading a {
-    color: var(--orange);
-    text-decoration: none;
-    border: 1px solid #ff713866;
-    padding: 10px 17px;
-    border-radius: 25px;
-    transition: .3s;
-}
-
-.section-heading a:hover {
-    background: var(--orange);
-    color: white;
-}
-
-.games-grid {
+.grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 17px;
+    gap: 22px;
 }
 
-.game-card {
-    background: var(--panel);
+.card {
+    background: #15151d;
     border: 1px solid #292933;
     border-radius: 15px;
     overflow: hidden;
     transition: .3s;
 }
 
-.game-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--orange);
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #ff7138;
     box-shadow: 0 8px 25px #ff713822;
 }
 
-.game-image {
-    height: 190px;
-    position: relative;
-    overflow: hidden;
+.cover {
+    height: 200px;
     background: #222;
 }
 
-.game-image img {
+.cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: .4s;
+    object-fit: contain;
 }
 
-.game-card:hover .game-image img {
-    transform: scale(1.06);
-}
+.info { padding: 18px; }
 
-.game-genre {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    background: var(--orange);
-    color: white;
-    font-size: 11px;
-    padding: 6px 10px;
-    border-radius: 7px;
-}
+.info h2 { font-size: 19px; margin-bottom: 15px; }
 
-.game-info {
-    padding: 15px;
-}
-
-.game-info h3 {
-    font-size: 17px;
-    margin-bottom: 13px;
-}
-
-.game-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.game-bottom a {
-    color: var(--orange);
-    border: 1px solid var(--orange);
-    border-radius: 8px;
-    padding: 9px 13px;
-    text-decoration: none;
+.genre {
+    color: #ff7138;
     font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.details {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #ff7138;
+    border-radius: 8px;
+    color: #ff7138;
+    text-decoration: none;
     transition: .3s;
 }
 
-.game-bottom a:hover {
-    background: var(--orange);
+.details:hover {
+    background: #ff7138;
     color: white;
 }
 
-.game-empty {
-    grid-column: 1 / -1;
-    color: #999;
-    background: var(--panel);
-    padding: 25px;
-    border-radius: 12px;
+.empty {
+    background: #15151d;
     border: 1px solid #292933;
-}
-
-.stats {
-    margin-top: 35px;
-    padding: 23px;
-    border: 1px solid #ff713866;
-    border-radius: 17px;
-    background: linear-gradient(120deg, #1b1517, #111117);
-    box-shadow: 0 0 20px #ff713822;
-}
-
-.stats h2 {
-    font-size: 21px;
-    margin-bottom: 25px;
-}
-
-.stats h2 span { color: var(--orange); }
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.stat {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-    padding: 10px;
-}
-
-.stat-icon {
-    color: var(--orange);
-    font-size: 35px;
-}
-
-.stat-number {
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.stat-label {
+    border-radius: 14px;
+    padding: 30px;
     color: #aaa;
-    font-size: 13px;
-    margin-top: 5px;
+    grid-column: 1 / -1;
 }
 
 footer {
-    padding: 25px 4%;
     border-top: 1px solid #292933;
-    display: flex;
-    justify-content: space-between;
+    padding: 25px;
+    text-align: center;
     color: #777;
-    font-size: 13px;
 }
 
-footer span { color: var(--orange); }
-
-@media(max-width: 950px) {
-    .categories-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .showcase {
-        max-width: 600px;
-        width: 100%;
-        margin: auto;
-    }
-
-    .games-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media(max-width: 850px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media(max-width: 600px) {
-    header {
-        height: auto;
-        padding: 18px;
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        gap: 17px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero { padding: 40px 20px; }
-
-    .content { padding: 25px 17px; }
-
-    .genre-list,
-    .games-grid,
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 { font-size: 21px; }
-
-    footer {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+@media(max-width: 550px) {
+    header { flex-direction: column; gap: 18px; }
+    .grid { grid-template-columns: 1fr; }
+    nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
     <a href="/" class="logo">🍕 Pizza<span>Game</span></a>
-
     <nav>
         <a href="/">Главная</a>
         <a href="/games/">Все игры</a>
-        <a href="/categories/" class="active">Категории</a>
+        <a href="/categories/">Категории</a>
     </nav>
 </header>
 
 <main>
+    <a href="/categories/" class="back">← Все категории</a>
 
-    <section class="hero">
-        <div class="hero-content">
-            <div class="top-label">PIZZAGAME COLLECTION</div>
-            <h1>Категории <span>игр</span></h1>
-            <p>
-                Выбирай любимый жанр, исследуй новые игровые миры
-                и находи проекты, которые захочется пройти.
-            </p>
-            <div class="orange-line"></div>
-        </div>
-    </section>
+    <h1>Жанр <span>{{ genre }}</span></h1>
+    <p class="subtitle">Игры выбранного жанра в PizzaGame</p>
 
-    <div class="content">
+    <section class="grid">
+        {% for game in games %}
+        <article class="card">
+            <div class="cover">
+                {% if game.image %}
+                    <img src="{{ game.image }}" alt="{{ game.title }}">
+                {% else %}
+                    <img src="{% static 'games/ghost-tsushima.webp' %}" alt="{{ game.title }}">
+                {% endif %}
+            </div>
 
-        <section class="categories-layout">
-
-            <div class="genre-list">
-                {% for genre in genres %}
-                <a class="genre" href="{% url 'category_games' genre=genre %}">
-                    <div class="genre-left">
-                        <span class="genre-icon">
-                            {% if genre == 'Экшен' %}⚔️
-                            {% elif genre == 'Приключения' %}🧭
-                            {% elif genre == 'RPG' %}🧙
-                            {% elif genre == 'Хоррор' %}👻
-                            {% elif genre == 'Шутеры' %}🎯
-                            {% elif genre == 'Гонки' %}🏎️
-                            {% elif genre == 'Стратегии' %}♟️
-                            {% elif genre == 'Симуляторы' %}🎮
-                            {% elif genre == 'Платформеры' %}🍄
-                            {% elif genre == 'Головоломки' %}🧩
-                            {% else %}🎮
-                            {% endif %}
-                        </span>
-                        <span class="genre-name">{{ genre }}</span>
-                    </div>
-                    <span class="genre-arrow">→</span>
+            <div class="info">
+                <h2>{{ game.title }}</h2>
+                <div class="genre">{{ game.genre }}</div>
+                <a class="details" href="{% url 'game_detail' game.id %}">
+                    Подробнее →
                 </a>
-                {% empty %}
-                <div class="game-empty">Пока жанров нет.</div>
-                {% endfor %}
             </div>
-
-            <div class="showcase">
-                <img src="{% static 'games/ghost-tsushima.webp' %}"
-                     alt="Игровой мир Ghost of Tsushima">
-                <p class="image-caption">
-                    Открой свой следующий игровой мир
-                </p>
-            </div>
-
-        </section>
-
-        <section>
-            <div class="section-heading">
-                <h2>Популярные <span>игры</span></h2>
-                <a href="/games/">Смотреть все →</a>
-            </div>
-
-            <div class="games-grid">
-                {% for game in popular_games %}
-                <article class="game-card">
-                    <div class="game-image">
-                        {% if game.image %}
-                        <img src="{{ game.image }}" alt="{{ game.title }}">
-                        {% else %}
-                        <img src="{% static 'games/ghost-tsushima.webp' %}"
-                             alt="{{ game.title }}">
-                        {% endif %}
-                        <span class="game-genre">{{ game.genre }}</span>
-                    </div>
-
-                    <div class="game-info">
-                        <h3>{{ game.title }}</h3>
-                        <div class="game-bottom">
-                            <span style="color:#aaa;font-size:13px;">
-                                🎮 {{ game.genre }}
-                            </span>
-                            <a href="{% url 'game_detail' game.id %}">
-                                Подробнее →
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                {% empty %}
-                <div class="game-empty">
-                    Пока игр нет. Скоро здесь появятся новые проекты!
-                </div>
-                {% endfor %}
-            </div>
-        </section>
-
-        <section class="stats">
-            <h2>Статистика <span>PizzaGame</span></h2>
-
-            <div class="stats-grid">
-                <div class="stat">
-                    <div class="stat-icon">🎮</div>
-                    <div>
-                        <div class="stat-number">{{ total_games }}</div>
-                        <div class="stat-label">Игр на платформе</div>
-                    </div>
-                </div>
-
-                <div class="stat">
-                    <div class="stat-icon">▦</div>
-                    <div>
-                        <div class="stat-number">{{ total_genres }}</div>
-                        <div class="stat-label">Игровых жанров</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </div>
+        </article>
+        {% empty %}
+        <div class="empty">
+            В этой категории пока нет игр. Скоро здесь появятся новые проекты!
+        </div>
+        {% endfor %}
+    </section>
 </main>
 
-<footer>
-    <div>© 2026 <span>PizzaGame</span> — Мир инди-игр</div>
-    <div>Играй. Исследуй. Открывай.</div>
-</footer>
-
+<footer>© 2026 PizzaGame — Играй. Исследуй. Открывай.</footer>
 </body>
 </html>

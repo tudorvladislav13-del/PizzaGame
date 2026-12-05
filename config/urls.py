@@ -18,6 +18,7 @@ urlpatterns = [
     path('game/<int:game_id>/', views.game_detail, name='game_detail'),
 
     path('register/', views.register, name='register'),
+    path('profile/', views.profile, name='profile'),
     path('login/', auth_views.LoginView.as_view(
         template_name='games/login.html'
     ), name='login'),

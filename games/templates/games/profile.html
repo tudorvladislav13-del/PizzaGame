@@ -1,0 +1,128 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль — PizzaGame</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'games/favicon.ico' %}">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0b0b10;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 50px auto;
+        }
+
+        .logo {
+            color: #ff7138;
+            font-size: 25px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .profile {
+            margin-top: 35px;
+            padding: 35px;
+            background: #15151d;
+            border: 1px solid #292933;
+            border-radius: 18px;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #ff713825;
+            border: 2px solid #ff7138;
+            font-size: 38px;
+            margin-bottom: 22px;
+        }
+
+        h1 { font-size: 30px; margin-bottom: 10px; }
+
+        .muted { color: #92929f; line-height: 1.6; }
+
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #1d1d27;
+            border-radius: 12px;
+        }
+
+        .info p { margin: 12px 0; color: #c5c5ce; }
+        .info strong { color: #ff956d; }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 18px;
+            border-radius: 9px;
+            background: #ff7138;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .button.secondary {
+            background: #292933;
+        }
+
+        .button:hover { opacity: .85; }
+
+        @media(max-width: 500px) {
+            .profile { padding: 23px; }
+            h1 { font-size: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="/" class="logo">🍕 PizzaGame</a>
+
+        <div class="profile">
+            <div class="avatar">👤</div>
+
+            <h1>Мой профиль</h1>
+            <p class="muted">Добро пожаловать в свой личный кабинет!</p>
+
+            <div class="info">
+                <p>Имя пользователя: <strong>{{ user.username }}</strong></p>
+                <p>Дата регистрации: <strong>{{ user.date_joined|date:"d.m.Y" }}</strong></p>
+            </div>
+
+            <div class="actions">
+                <a href="/" class="button">На главную</a>
+                <a href="/favorites/" class="button secondary">❤️ Избранное</a>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="button secondary">Выйти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

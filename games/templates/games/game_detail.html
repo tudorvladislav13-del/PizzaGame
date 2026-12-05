@@ -546,15 +546,12 @@ footer {
         {% if screenshots %}
             <div class="screenshots">
                 {% for screenshot in screenshots %}
-                    <div class="screenshot"
-                         data-index="{{ forloop.counter0 }}"></div>
-
+                    <div class="screenshot" data-index="{{ forloop.counter0 }}">
                         <img
                             src="{{ screenshot.image.url }}"
                             alt="Скриншот игры {{ game.title }}"
                             loading="lazy"
                         >
-
                     </div>
                 {% endfor %}
             </div>
@@ -617,6 +614,7 @@ const screenshotImages = Array.from(
 ).map(img => img.src);
 
 let currentScreenshot = 0;
+
 document.querySelectorAll('.screenshot').forEach(item => {
     item.addEventListener('click', function() {
         openLightbox(Number(this.dataset.index));

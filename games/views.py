@@ -81,3 +81,9 @@ def register(request):
     return render(request, 'games/register.html', {
         'form': form
     })
+from django.contrib.auth.decorators import login_required
+
+
+@login_required
+def profile(request):
+    return render(request, 'games/profile.html')

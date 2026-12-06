@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Game, GameScreenshot
+from .models import Game, GameScreenshot, Achievement, UserAchievement
 
 
 class GameScreenshotInline(admin.TabularInline):
@@ -20,3 +20,16 @@ class GameAdmin(admin.ModelAdmin):
 class GameScreenshotAdmin(admin.ModelAdmin):
     list_display = ('game', 'id')
     list_filter = ('game',)
+
+
+@admin.register(Achievement)
+class AchievementAdmin(admin.ModelAdmin):
+    list_display = ('title', 'icon', 'description')
+    search_fields = ('title', 'description')
+
+
+@admin.register(UserAchievement)
+class UserAchievementAdmin(admin.ModelAdmin):
+    list_display = ('user', 'achievement', 'unlocked_at')
+    list_filter = ('achievement',)
+    search_fields = ('user__username', 'achievement__title')

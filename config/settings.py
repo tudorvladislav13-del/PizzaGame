@@ -148,6 +148,7 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
 }
 
+
 STORAGES = {
     'default': {
         'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
@@ -155,7 +156,11 @@ STORAGES = {
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
+    'games': {
+        'BACKEND': 'games.storage.GameFileCloudinaryStorage',
+    },
 }
+
 # Авторизация
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'

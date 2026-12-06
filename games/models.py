@@ -1,4 +1,4 @@
-
+from .storage import GameFileCloudinaryStorage
 from pathlib import Path
 
 from django.db import models
@@ -22,9 +22,10 @@ class Game(models.Model):
     image = models.URLField(blank=True)
 
     game_file = models.FileField(
-        upload_to='games/',
-        blank=True
-    )
+    upload_to='games/',
+    storage=GameFileCloudinaryStorage(),
+    blank=True
+)
 
     def clean(self):
         super().clean()

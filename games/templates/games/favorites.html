@@ -4,14 +4,12 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="{% static 'games/favicon.ico' %}">
 <title>Избранное — PizzaGame</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --bg: #0b0b10;
@@ -29,7 +27,7 @@ body {
 }
 
 header {
-    height: 75px;
+    min-height: 75px;
     padding: 0 7%;
     display: flex;
     align-items: center;
@@ -65,6 +63,7 @@ nav a.active {
     width: 86%;
     max-width: 1250px;
     margin: 45px auto;
+    min-height: 400px;
 }
 
 h1 {
@@ -104,12 +103,39 @@ h1 span {
     height: 180px;
     position: relative;
     overflow: hidden;
+    background: #101016;
 }
 
 .cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+}
+
+.favorite-form {
+    margin: 0;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,.75);
+    color: #ff4545;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
+    transition: .25s;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.15);
+    background: #ff4545;
+    color: white;
 }
 
 .info {
@@ -131,6 +157,7 @@ h1 span {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
 }
 
 .details a {
@@ -140,24 +167,6 @@ h1 span {
     border-radius: 7px;
     text-decoration: none;
     font-size: 13px;
-}
-
-.favorite-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 39px;
-    height: 39px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(0,0,0,.75);
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-}
-
-.favorite-btn.active {
-    color: #ff4545;
 }
 
 .empty {
@@ -202,11 +211,15 @@ footer {
 
 @media (max-width: 600px) {
     header {
-        padding: 0 5%;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
     }
 
     nav {
         gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     nav a {
@@ -215,6 +228,10 @@ footer {
 
     .container {
         width: 92%;
+    }
+
+    h1 {
+        font-size: 28px;
     }
 }
 </style>
@@ -234,95 +251,78 @@ footer {
 </header>
 
 <main class="container">
+
     <h1>❤️ Моё <span>избранное</span></h1>
     <p class="subtitle">Игры, которые ты сохранил для себя</p>
 
-    <div class="games-grid" id="gamesGrid">
+    {% if games %}
+
+    <div class="games-grid">
 
         {% for game in games %}
-        <article class="game-card" data-game-id="{{ game.id }}">
-            <div class="cover">
-                <img src="{{ game.image.url }}" alt="{{ game.title }}">
 
-                <button
-                    type="button"
-                    class="favorite-btn active"
-                    data-game-id="{{ game.id }}"
-                    title="Убрать из избранного"
-                >♥</button>
+        <article class="game-card">
+
+            <div class="cover">
+
+                <form method="POST"
+                      action="{% url 'toggle_favorite' game.id %}"
+                      class="favorite-form">
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="favorite-btn"
+                        title="Убрать из избранного"
+                    >♥</button>
+
+                </form>
+
+                {% if game.image %}
+                    <img src="{{ game.image }}" alt="{{ game.title }}" loading="lazy">
+                {% else %}
+                    <div style="font-size:55px;text-align:center;padding-top:55px;">🎮</div>
+                {% endif %}
+
             </div>
 
             <div class="info">
+
                 <h3>{{ game.title }}</h3>
+
                 <div class="genre">{{ game.genre }}</div>
 
                 <div class="details">
-                    <a href="{% url 'game_detail' game.id %}">Подробнее →</a>
+                    <a href="{% url 'game_detail' game.id %}">
+                        Подробнее →
+                    </a>
                 </div>
+
             </div>
+
         </article>
+
         {% endfor %}
 
     </div>
 
-    <div class="empty" id="emptyMessage" style="display:none;">
+    {% else %}
+
+    <div class="empty">
         <div class="heart">♡</div>
         <h2>Здесь пока пусто</h2>
         <p>Добавляй игры в избранное, нажимая на сердечко ❤️</p>
         <a href="/games/">Перейти ко всем играм</a>
     </div>
+
+    {% endif %}
+
 </main>
 
 <footer>
     © 2026 PizzaGame — Твоя игровая коллекция
 </footer>
-
-<script>
-const FAVORITES_KEY = 'pizzagame_favorites';
-
-function getFavorites() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
-        return Array.isArray(saved) ? saved.map(String) : [];
-    } catch (error) {
-        return [];
-    }
-}
-
-function updateFavoritesPage() {
-    const favorites = getFavorites();
-    const cards = document.querySelectorAll('.game-card');
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-        const gameId = card.dataset.gameId;
-        const isFavorite = favorites.includes(gameId);
-
-        card.style.display = isFavorite ? '' : 'none';
-
-        if (isFavorite) {
-            visibleCount++;
-        }
-    });
-
-    document.getElementById('emptyMessage').style.display =
-        visibleCount === 0 ? 'block' : 'none';
-}
-
-document.querySelectorAll('.favorite-btn').forEach(button => {
-    button.addEventListener('click', function() {
-        const gameId = this.dataset.gameId;
-        const favorites = getFavorites();
-        const updated = favorites.filter(id => id !== gameId);
-
-        localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
-
-        updateFavoritesPage();
-    });
-});
-
-updateFavoritesPage();
-</script>
 
 </body>
 </html>

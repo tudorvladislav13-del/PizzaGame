@@ -3,8 +3,9 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.db import models
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
-from .models import Game
+from .models import Game, Favorite, Achievement, UserAchievement
 
 
 def home(request):
@@ -14,10 +15,8 @@ def home(request):
     })
 
 
-
 def all_games(request):
     platform = request.GET.get('platform', 'all')
-
     games = Game.objects.all()
 
     if platform in ['pc', 'mobile']:
@@ -25,18 +24,65 @@ def all_games(request):
 
     games = games.order_by('title', 'id')
 
+    favorite_ids = []
+    if request.user.is_authenticated:
+        favorite_ids = list(
+            Favorite.objects.filter(user=request.user)
+            .values_list('game_id', flat=True)
+        )
+
     return render(request, 'games/all_games.html', {
         'games': games,
         'selected_platform': platform,
+        'favorite_ids': favorite_ids,
     })
 
 
-
+@login_required
 def favorites(request):
-    games = Game.objects.all()
+    games = Game.objects.filter(
+        favorited_by__user=request.user
+    ).order_by('title')
+
     return render(request, 'games/favorites.html', {
         'games': games
     })
+
+
+@login_required
+def toggle_favorite(request, game_id):
+    if request.method != 'POST':
+        return redirect('all_games')
+
+    game = get_object_or_404(Game, id=game_id)
+
+    favorite, created = Favorite.objects.get_or_create(
+        user=request.user,
+        game=game
+    )
+
+    if not created:
+        favorite.delete()
+        messages.info(request, 'Игра удалена из избранного.')
+    else:
+        messages.success(request, 'Игра добавлена в избранное.')
+
+        favorite_count = Favorite.objects.filter(
+            user=request.user
+        ).count()
+
+        if favorite_count >= 5:
+            achievement = Achievement.objects.filter(
+                title='Коллекционер'
+            ).first()
+
+            if achievement:
+                UserAchievement.objects.get_or_create(
+                    user=request.user,
+                    achievement=achievement
+                )
+
+    return redirect(request.META.get('HTTP_REFERER', 'all_games'))
 
 
 def categories(request):
@@ -84,7 +130,18 @@ def register(request):
         form = UserCreationForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            user = form.save()
+
+            achievement = Achievement.objects.filter(
+                title='Первый шаг'
+            ).first()
+
+            if achievement:
+                UserAchievement.objects.get_or_create(
+                    user=user,
+                    achievement=achievement
+                )
+
             return redirect('login')
     else:
         form = UserCreationForm()
@@ -92,7 +149,6 @@ def register(request):
     return render(request, 'games/register.html', {
         'form': form
     })
-from django.contrib.auth.decorators import login_required
 
 
 @login_required

@@ -86,3 +86,27 @@ class UserAchievement(models.Model):
 
     def __str__(self):
         return f"{self.user.username} — {self.achievement.title}"
+
+
+class Favorite(models.Model):
+    user = models.ForeignKey(
+        'auth.User',
+        on_delete=models.CASCADE,
+        related_name='favorite_games'
+    )
+
+    game = models.ForeignKey(
+        Game,
+        on_delete=models.CASCADE,
+        related_name='favorited_by'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'game')
+        verbose_name = "Избранная игра"
+        verbose_name_plural = "Избранные игры"
+
+    def __str__(self):
+        return f"{self.user.username} — {self.game.title}"

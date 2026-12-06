@@ -14,6 +14,7 @@ def home(request):
     })
 
 
+
 def all_games(request):
     platform = request.GET.get('platform', 'all')
 
@@ -22,10 +23,13 @@ def all_games(request):
     if platform in ['pc', 'mobile']:
         games = games.filter(platform=platform)
 
+    games = games.order_by('title', 'id')
+
     return render(request, 'games/all_games.html', {
         'games': games,
         'selected_platform': platform,
     })
+
 
 
 def favorites(request):

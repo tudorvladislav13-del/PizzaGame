@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
@@ -509,17 +510,28 @@ footer {
                 {{ game.description }}
             </div>
 
+            <!-- Скачивание игры -->
+
             <div class="actions">
                 {% if game.game_file %}
-                    <a href="{{ game.game_file.url }}" class="download" download>
-                        Скачать игру ↓
-                    </a>
+
+                    {% if game.platform == 'pc' %}
+                        <a href="{{ game.game_file.url }}" class="download" download>
+                            💻 Скачать игру для ПК ↓
+                        </a>
+                    {% elif game.platform == 'mobile' %}
+                        <a href="{{ game.game_file.url }}" class="download" download>
+                            📱 Скачать APK для Android ↓
+                        </a>
+                    {% endif %}
+
                 {% else %}
                     <span class="no-file">
                         Файл игры пока не добавлен
                     </span>
                 {% endif %}
             </div>
+
         </div>
 
     </section>

@@ -6,6 +6,14 @@ class Game(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
     genre = models.CharField(max_length=50)
+    platform = models.CharField(
+    max_length=10,
+    choices=[
+        ('pc', 'ПК'),
+        ('mobile', 'Телефон'),
+    ],
+    default='pc'
+)
     image = models.URLField(blank=True)
 
     game_file = models.FileField(

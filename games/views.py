@@ -15,9 +15,16 @@ def home(request):
 
 
 def all_games(request):
+    platform = request.GET.get('platform', 'all')
+
     games = Game.objects.all()
+
+    if platform in ['pc', 'mobile']:
+        games = games.filter(platform=platform)
+
     return render(request, 'games/all_games.html', {
-        'games': games
+        'games': games,
+        'selected_platform': platform,
     })
 
 

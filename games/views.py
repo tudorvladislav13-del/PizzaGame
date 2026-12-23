@@ -1,6 +1,7 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db import models
+from django.http import JsonResponse
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -52,6 +53,12 @@ def favorites(request):
 @login_required
 def toggle_favorite(request, game_id):
     if request.method != 'POST':
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return JsonResponse({
+                'success': False,
+                'message': 'Недопустимый запрос.'
+            }, status=405)
+
         return redirect('all_games')
 
     game = get_object_or_404(Game, id=game_id)
@@ -63,9 +70,13 @@ def toggle_favorite(request, game_id):
 
     if not created:
         favorite.delete()
-        messages.info(request, 'Игра удалена из избранного.')
+        is_favorite = False
+        message = 'Игра удалена из избранного.'
+        messages.info(request, message)
     else:
-        messages.success(request, 'Игра добавлена в избранное.')
+        is_favorite = True
+        message = 'Игра добавлена в избранное.'
+        messages.success(request, message)
 
         favorite_count = Favorite.objects.filter(
             user=request.user
@@ -81,6 +92,13 @@ def toggle_favorite(request, game_id):
                     user=request.user,
                     achievement=achievement
                 )
+
+    if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        return JsonResponse({
+            'success': True,
+            'is_favorite': is_favorite,
+            'message': message,
+        })
 
     return redirect(request.META.get('HTTP_REFERER', 'all_games'))
 

@@ -265,25 +265,47 @@ h1 {
     border-radius: 50%;
     background: #111119dd;
     color: white;
-    font-size: 23px;
+    font-size: 25px;
     cursor: pointer;
     z-index: 3;
-    transition: .25s;
+    transition:
+        transform .25s ease,
+        color .25s ease,
+        background .25s ease,
+        border-color .25s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    padding: 0;
 }
 
 .favorite-btn:hover {
-    transform: scale(1.15);
-    background: #ff7138;
+    transform: scale(1.12);
+    background: #ff713833;
+    border-color: var(--orange);
 }
 
 .favorite-btn.active {
     color: #ff4d6d;
     border-color: #ff4d6d;
     background: #29121c;
+}
+
+.favorite-btn:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.favorite-btn.pulse {
+    animation: heartPulse .45s ease;
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.4); }
+    65% { transform: scale(.88); }
+    100% { transform: scale(1); }
 }
 
 /* ИНФОРМАЦИЯ */
@@ -496,7 +518,8 @@ footer {
                             type="submit"
                             class="favorite-btn {% if game.id in favorite_ids %}active{% endif %}"
                             title="{% if game.id in favorite_ids %}Убрать из избранного{% else %}Добавить в избранное{% endif %}"
-                        >
+                            aria-label="{% if game.id in favorite_ids %}Убрать из избранного{% else %}Добавить в избранное{% endif %}"
+                            aria-pressed="{% if game.id in favorite_ids %}true{% else %}false{% endif %}">
                             {% if game.id in favorite_ids %}♥{% else %}♡{% endif %}
                         </button>
                     </form>
@@ -550,6 +573,8 @@ const games = document.querySelectorAll('.game');
 const count = document.getElementById('gameCount');
 const noResults = document.getElementById('noResults');
 
+// ПОИСК И ФИЛЬТР
+
 function filterGames() {
     const query = search.value.toLowerCase().trim();
     const genre = genreFilter.value;
@@ -576,6 +601,81 @@ function filterGames() {
 
 search.addEventListener('input', filterGames);
 genreFilter.addEventListener('change', filterGames);
+
+
+// ИЗБРАННОЕ БЕЗ ПЕРЕЗАГРУЗКИ
+
+document.querySelectorAll('.favorite-form').forEach(form => {
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const button = form.querySelector('.favorite-btn');
+
+        if (button.disabled) return;
+
+        const csrfInput = form.querySelector(
+            'input[name="csrfmiddlewaretoken"]'
+        );
+
+        if (!csrfInput) return;
+
+        const wasFavorite = button.classList.contains('active');
+
+        button.disabled = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfInput.value,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка сервера: ' + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error(data.message || 'Не удалось изменить избранное.');
+            }
+
+            button.classList.toggle('active', data.is_favorite);
+
+            button.textContent = data.is_favorite ? '♥' : '♡';
+
+            const title = data.is_favorite
+                ? 'Убрать из избранного'
+                : 'Добавить в избранное';
+
+            button.title = title;
+            button.setAttribute('aria-label', title);
+            button.setAttribute('aria-pressed', String(data.is_favorite));
+
+            // Перезапускаем анимацию при каждом нажатии.
+            button.classList.remove('pulse');
+            void button.offsetWidth;
+            button.classList.add('pulse');
+
+            button.addEventListener('animationend', function removePulse() {
+                button.classList.remove('pulse');
+                button.removeEventListener('animationend', removePulse);
+            });
+
+        } catch (error) {
+            console.error('Ошибка избранного:', error);
+
+            button.classList.toggle('active', wasFavorite);
+            alert('Не удалось изменить избранное. Попробуй ещё раз.');
+        } finally {
+            button.disabled = false;
+        }
+    });
+});
 </script>
 
 </body>

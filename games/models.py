@@ -17,6 +17,7 @@ class Game(models.Model):
         choices=[
             ('pc', 'ПК'),
             ('mobile', 'Телефон'),
+            ('both', 'ПК и телефон'),
         ],
         default='pc'
     )
@@ -34,12 +35,23 @@ class Game(models.Model):
         verbose_name='Ссылка для скачивания'
     )
 
+    pc_download_url = models.URLField(
+        blank=True,
+        verbose_name='Ссылка для скачивания на ПК'
+    )
+
+    mobile_download_url = models.URLField(
+        blank=True,
+        verbose_name='Ссылка для скачивания на Android'
+    )
+
     def clean(self):
         super().clean()
 
         allowed_extensions = {
             'pc': ['.zip', '.exe'],
             'mobile': ['.apk'],
+            'both': ['.zip', '.exe', '.apk'],
         }
 
         allowed = allowed_extensions.get(self.platform, [])
@@ -55,15 +67,29 @@ class Game(models.Model):
                     )
                 })
 
-        if self.download_url:
-            url_path = unquote(urlparse(self.download_url).path)
+        urls_to_check = [
+            ('download_url', self.download_url),
+            ('pc_download_url', self.pc_download_url),
+            ('mobile_download_url', self.mobile_download_url),
+        ]
+
+        for field, url in urls_to_check:
+            if not url:
+                continue
+
+            url_path = unquote(urlparse(url).path)
             extension = Path(url_path).suffix.lower()
 
-            if extension not in allowed:
+            if field == 'pc_download_url':
+                valid_extensions = ['.zip', '.exe']
+            elif field == 'mobile_download_url':
+                valid_extensions = ['.apk']
+            else:
+                valid_extensions = allowed
+
+            if extension not in valid_extensions:
                 raise ValidationError({
-                    'download_url': (
-                        'Неподходящий формат файла для выбранной платформы.'
-                    )
+                    field: 'Неподходящий формат файла для этой платформы.'
                 })
 
     def __str__(self):

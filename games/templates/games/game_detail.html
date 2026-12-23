@@ -1,4 +1,4 @@
-
+=
 {% load static %}
 <!DOCTYPE html>
 <html lang="ru">
@@ -513,41 +513,79 @@ footer {
             <!-- Скачивание игры -->
 
             <div class="actions">
-                {% if game.download_url %}
 
-                    {% if game.platform == 'pc' %}
+                {% if game.platform == 'both' %}
+
+                    {% if game.pc_download_url %}
+                        <a href="{{ game.pc_download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            💻 Скачать для Windows ↓
+                        </a>
+                    {% endif %}
+
+                    {% if game.mobile_download_url %}
+                        <a href="{{ game.mobile_download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📱 Скачать для Android ↓
+                        </a>
+                    {% endif %}
+
+                {% elif game.platform == 'pc' %}
+
+                    {% if game.pc_download_url %}
+                        <a href="{{ game.pc_download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            💻 Скачать игру для ПК ↓
+                        </a>
+                    {% elif game.download_url %}
                         <a href="{{ game.download_url }}"
                            class="download"
                            target="_blank"
                            rel="noopener noreferrer">
                             💻 Скачать игру для ПК ↓
                         </a>
-                    {% elif game.platform == 'mobile' %}
+                    {% elif game.game_file %}
+                        <a href="{{ game.game_file.url }}" class="download" download>
+                            💻 Скачать игру для ПК ↓
+                        </a>
+                    {% endif %}
+
+                {% elif game.platform == 'mobile' %}
+
+                    {% if game.mobile_download_url %}
+                        <a href="{{ game.mobile_download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📱 Скачать APK для Android ↓
+                        </a>
+                    {% elif game.download_url %}
                         <a href="{{ game.download_url }}"
                            class="download"
                            target="_blank"
                            rel="noopener noreferrer">
                             📱 Скачать APK для Android ↓
                         </a>
-                    {% endif %}
-
-                {% elif game.game_file %}
-
-                    {% if game.platform == 'pc' %}
-                        <a href="{{ game.game_file.url }}" class="download" download>
-                            💻 Скачать игру для ПК ↓
-                        </a>
-                    {% elif game.platform == 'mobile' %}
+                    {% elif game.game_file %}
                         <a href="{{ game.game_file.url }}" class="download" download>
                             📱 Скачать APK для Android ↓
                         </a>
                     {% endif %}
 
-                {% else %}
+                {% endif %}
+
+                {% if not game.game_file and not game.download_url and not game.pc_download_url and not game.mobile_download_url %}
                     <span class="no-file">
                         Файл игры пока не добавлен
                     </span>
                 {% endif %}
+
             </div>
 
         </div>

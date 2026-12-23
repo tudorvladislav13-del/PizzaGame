@@ -40,12 +40,15 @@ class GameAdmin(admin.ModelAdmin):
         }),
         ('Скачивание игры', {
             'fields': (
+                'pc_download_url',
+                'mobile_download_url',
                 'download_url',
                 'game_file',
             ),
             'description': (
-                'Для больших файлов используй прямую ссылку '
-                'на GitHub Releases. Не загружай их повторно в Cloudinary.'
+                'Укажи отдельные ссылки для ПК и Android. '
+                'Для больших файлов используй GitHub Releases. '
+                'Не загружай большие файлы повторно в Cloudinary.'
             )
         }),
     )

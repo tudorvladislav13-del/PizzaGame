@@ -1,5 +1,7 @@
+
 from .storage import GameFileCloudinaryStorage
 from pathlib import Path
+from urllib.parse import urlparse, unquote
 
 from django.db import models
 from django.core.exceptions import ValidationError
@@ -22,29 +24,45 @@ class Game(models.Model):
     image = models.URLField(blank=True)
 
     game_file = models.FileField(
-    upload_to='games/',
-    storage=GameFileCloudinaryStorage(),
-    blank=True
-)
+        upload_to='games/',
+        storage=GameFileCloudinaryStorage(),
+        blank=True
+    )
+
+    download_url = models.URLField(
+        blank=True,
+        verbose_name='Ссылка для скачивания'
+    )
 
     def clean(self):
         super().clean()
 
+        allowed_extensions = {
+            'pc': ['.zip', '.exe'],
+            'mobile': ['.apk'],
+        }
+
+        allowed = allowed_extensions.get(self.platform, [])
+
         if self.game_file:
             extension = Path(self.game_file.name).suffix.lower()
-
-            allowed_extensions = {
-                'pc': ['.zip', '.exe'],
-                'mobile': ['.apk'],
-            }
-
-            allowed = allowed_extensions.get(self.platform, [])
 
             if extension not in allowed:
                 raise ValidationError({
                     'game_file': (
                         'Для ПК разрешены ZIP и EXE, '
                         'для телефона — APK.'
+                    )
+                })
+
+        if self.download_url:
+            url_path = unquote(urlparse(self.download_url).path)
+            extension = Path(url_path).suffix.lower()
+
+            if extension not in allowed:
+                raise ValidationError({
+                    'download_url': (
+                        'Неподходящий формат файла для выбранной платформы.'
                     )
                 })
 

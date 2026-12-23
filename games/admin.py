@@ -16,10 +16,39 @@ class GameScreenshotInline(admin.TabularInline):
 
 @admin.register(Game)
 class GameAdmin(admin.ModelAdmin):
-    list_display = ('title', 'genre', 'platform')
+    list_display = (
+        'title',
+        'genre',
+        'platform',
+    )
+
     search_fields = ('title', 'genre')
+
     list_filter = ('genre', 'platform')
+
     inlines = [GameScreenshotInline]
+
+    fieldsets = (
+        ('Основная информация', {
+            'fields': (
+                'title',
+                'description',
+                'genre',
+                'platform',
+                'image',
+            )
+        }),
+        ('Скачивание игры', {
+            'fields': (
+                'download_url',
+                'game_file',
+            ),
+            'description': (
+                'Для больших файлов используй прямую ссылку '
+                'на GitHub Releases. Не загружай их повторно в Cloudinary.'
+            )
+        }),
+    )
 
 
 @admin.register(GameScreenshot)

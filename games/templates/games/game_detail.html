@@ -513,7 +513,25 @@ footer {
             <!-- Скачивание игры -->
 
             <div class="actions">
-                {% if game.game_file %}
+                {% if game.download_url %}
+
+                    {% if game.platform == 'pc' %}
+                        <a href="{{ game.download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            💻 Скачать игру для ПК ↓
+                        </a>
+                    {% elif game.platform == 'mobile' %}
+                        <a href="{{ game.download_url }}"
+                           class="download"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📱 Скачать APK для Android ↓
+                        </a>
+                    {% endif %}
+
+                {% elif game.game_file %}
 
                     {% if game.platform == 'pc' %}
                         <a href="{{ game.game_file.url }}" class="download" download>
